@@ -1,9 +1,9 @@
-# Gut 6.8.1
+# Gut 7.0.0
 GUT (Godot Unit Test) is a utility for writing tests for your Godot Engine game.  It allows you to write tests for your gdscript in gdscript.
 
 ### Godot 3.1.x, 3.2 Compatible.
 * As of version 6.7.0 Gut is compatible with version 3.1.  It is also compatible with version 3.0.x.
-* As of version 6.8.1 Gut is compatible with version 3.2 as well as 3.1.x and 3.0.x.
+* As of version 6.8.1 Gut is compatible with version 3.2.x as well as 3.1.x.
 
 
 # Getting Started
@@ -21,8 +21,9 @@ GUT (Godot Unit Test) is a utility for writing tests for your Godot Engine game.
 * [Spies](Spies)
 * [Stubbing](Stubbing)
 * [Pre/Post Run Hooks](Hooks)
+* [Parameterized Tests](ParameterizedTests)
 
-# Warnings
+# Engine Warnings
 There are a fair number of warnings that Godot will show related to GUT.  Some of the warnings are valid and are being cleaned up overtime.  Most of the warnings are not valid and sometimes relate to generated code.  As of 3.2 you can disable warnings for addons, and it recommended you do so.
 [[https://raw.githubusercontent.com/wiki/bitwes/Gut/images/exclude_addons.png|alt=exclude_addons]]
 
@@ -37,3 +38,4 @@ You can talk to me, Butch Wesley
 
 * Github:  bitwes
 * Godot forums:  bitwes
+* Godot Discord:  bitwes
