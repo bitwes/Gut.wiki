@@ -1,7 +1,7 @@
 The `stub` function allows you to set return values for methods for a doubled script or instance.  You can stub any doubled class to return values.  Stubs can be layered to address general and specific situations.
 
 # The fine print
-Because of how doubling works, you can only stub methods that are implemented in your script or any scripts that inherits from.  You can stub most built-in methods if you use the experimental FULL doubling strategy.  Check the bottom of the doubling page for more information.  
+Because of how doubling works, you can only stub methods that are implemented in your script or any scripts that inherits from.  You can stub most built-in methods if you use the experimental FULL doubling strategy.  Check the bottom of the doubling page for more information.
 
 # Syntax
 ```
@@ -15,7 +15,7 @@ After calling `stub` you must chain one of the following "to" methods after.
 * `.to_call_super()`  This will cause the method to punch through to the implementation in the super class so it will retain its original functionality.
 * `.to_do_nothing()`  This is the same as calling `.to_return(null)` but it is more readable and shows the intent of what you are doing.
 
-You can optionally chain in the `when_passed` clause as well.  
+You can optionally chain in the `when_passed` clause as well.
 * `.when_passed(p1, p2, p3....p10)`  This can optionally be called on the result of `stub` in order to stub a value when specific parameters are passed to the method.  It supports up to 10 parameters.  Let me know if you need more.  For example:
 ```
 stub('res://script.gd', 'method').to_return(-5).when_passed('minus', 'five')
@@ -49,7 +49,7 @@ func test_something():
   stub('res://scripts/double_this.gd', 'return_seven').to_return(500)
   assert_eq(inst.return_seven(), 500)
 ```
-The `stub` method is pretty smart about what you pass it.  You can pass it a path, an Object or an instance.  If you pass an instance, it __must__ be an instance of a double.  
+The `stub` method is pretty smart about what you pass it.  You can pass it a path, an Object or an instance.  If you pass an instance, it __must__ be an instance of a double.
 
 When passed an Object or a path, it will stub the value for __all__ instances that do not have explicitly defined stubs.  When you pass it an instance of a doubled class, then the stubbed return will only be set for that instance.
 ```python
@@ -86,7 +86,7 @@ Given the script `res://the_script.gd`:
 func return_hello():
   return 'hello'
 ```
-And given a scene with the path `res://double_this_scene.tscn` which has its script set to `res://the_script.gd`.  
+And given a scene with the path `res://double_this_scene.tscn` which has its script set to `res://the_script.gd`.
 
 The following asserts will pass
 ``` python

@@ -1,26 +1,32 @@
 # <a name="gut_settings"> Gut Settings
 The following settings are accessible in the Editor under "Script Variables"
 
-* <b>Run On Load</b>:  Flag to indicate if Gut should start running tests when loaded.
-* <b>Should Maximize</b>:  Flag to maximize the Gut window upon launch.
-* <b>Select Script</b>:  Select the named script in the drop down.  When this is set and "Run On Load" is true, only this script will be run.
-* <b>Tests Like</b>:  Only tests that contain the set text will be run initially.
-* <b>Should Print To Console</b>:  Print output to the console as well as to Gut.
-* <b>Log Level</b>:  Set the level of output.
-* <b>Yield Between Tests</b>:  A short yield is performed by Gut so that the Gut control has a chance to redraw.  This increases execution time by a tiny bit, but stops Gut from appearing to be hung up while it runs tests.
-* <b>Disable Strict Datatype Checks</b>:  Disables the verifying of datatypes before comparisons are done.  You can disable this if you want.  See the section on datatype checks for more details.
-* <b>Test Prefix</b>:  The prefix used on all test functions.  This prefixed will be used by Gut to find tests inside your test scripts.
-* <b>File Prefix</b>:  The prefix used on all test files.  This is used in conjunction with the Directory settings to find tests.
-* <b>File Extension</b>:  This is the suffix it will use to find test files.  
-* <b>Inner Class Prefix</b>:  This is the prefix that Gut will use to find Inner Classes that are test scripts.
-* <b>Inner Class Name</b>:  Only run Inner Classes that have names that contain the specified string.  
-* <b>Include Subdirectories</b>:  Include subdirectories when looking for tests.  This applies to the 6 "Directory" settings.
-* <b>Directory(1-6)</b>:  The path to the directories where your test scripts are located.  If you need more than six directories you can use the `add_directory` method to add more.
-* <b>Color Output</b> Unix style escape codes can be used for some color formatting of the ouput to the console.  This doesn't work with the Godot console so it is disabled by default in the editor but is enabled by default when using the command line tool.
+| Setting | Description|
+| --- | --- |
+| Run On Load|  Flag to indicate if Gut should start running tests when loaded.|
+|Should Maximize|Flag to maximize the Gut window upon launch.|
+|Select Script|Select the named script in the drop down.  When this is set and "Run On Load" is true, only this script will be run.|
+|Tests Like|Only tests that contain the set text will be run initially.|
+|Should Print To Console|Print output to the console as well as to Gut.|
+|Log Level|Set the level of output.|
+|Yield Between Tests|A short yield is performed by Gut so that the Gut control has a chance to redraw.  This increases execution time by a tiny bit, but stops Gut from appearing to be hung up while it runs tests.|
+|Disable Strict Datatype Checks|All asserts check datatypes before making comparisions to avoid runtime errors.  Disabling this was added for backwards compatability.|
+|Test Prefix|The prefix used on all test functions.  This prefixed will be used by Gut to find tests inside your test scripts.|
+|File Prefix|The prefix used on all test files.  This is used in conjunction with the Directory settings to find tests.|
+|File Extension|This is the suffix it will use to find test files.|
+|Inner Class Prefix|This is the prefix that Gut will use to find Inner Classes that are test scripts.|
+|Inner Class Name|Only run Inner Classes that have names that contain the specified string.|
+|Include Subdirectories|Include subdirectories when looking for tests.  This applies to the 6 "Directory" settings.|
+|Directory(1-6)|The path to the directories where your test scripts are located.  If you need more than six directories you can use the `add_directory` method to add more.|
+|Color Output| Unix style escape codes can be used for some color formatting of the ouput to the console.  This doesn't work with the Godot console so it is disabled by default in the editor but is enabled by default when using the command line tool.|
+|Pre-run script| asdf|
+|Post-run script| adsf|
+
+
 
 
 ## <a name="gut_methods"> Methods for Configuring the Execution of Tests
-These methods would be used inside the scene you created at `res://test/tests.tcn`.  These methods can be called against the Gut node you created.  Most of these are not necessary anymore since you can configure Gut in the editor but they are here if you want to use them.  Simply put `get_node('Gut').` in front of any of them.  
+These methods would be used inside the scene you created at `res://test/tests.tcn`.  These methods can be called against the Gut node you created.  Most of these are not necessary anymore since you can configure Gut in the editor but they are here if you want to use them.  Simply put `get_node('Gut').` in front of any of them.
 
 <i>__**__ indicates the option can be set via the editor</i>
 * `add_script(script, select_this_one=false)` add a script to be tetsted with test_scripts
@@ -50,16 +56,6 @@ Gut performs type checks in the asserts when comparing two different types that 
 
 You can disable this behavior if you like by calling `disable_strict_datatype_checks(true)` on your Gut node or by clicking the checkbox to "Disable Strict Datatype Checks" in the editor.
 
-##  <a name="files"> File Manipulation Methods for Tests
-Use these methods in a test or setup/teardown method to make file related testing easier.  These all exist on the Gut object so they must be prefixed with `gut`
-* `gut.file_touch(path)` create an empty file if it doesn't exist.
-* `gut.file_delete(path)` delete a file
-* `gut.is_file_empty(path)` checks if a file is empty
-* `gut.directory_delete_files` deletes all files in a directory.  does not delete subdirectories or any files in them.
-
-##  <a name="watch"> Watching tests as they execute
-When running longer tests it can appear as though the program or Gut has hung.  To address this and see the tests as they execute, a short yield was added between tests.  To enable this feature call `set_yield_between_tests(true)` before running your tests or use the "Yield Between Tests" in the Editor.
-
 ##  <a name="output_detail"> Output Detail
 The level of detail that is printed to the screen can be changed using the slider on the dialog or by calling `set_log_level` with one of the following constants defined in Gut
 
@@ -67,6 +63,10 @@ The level of detail that is printed to the screen can be changed using the slide
 * LOG_LEVEL_TEST_AND_FAILURES (1)
 * LOG_LEVEL_ALL_ASSERTS (2)
 
-
 ##  <a name="printing"> Printing info
-The `gut.p` method allows you to print information out indented under the test output.  It has an optional 2nd parameter that sets which log level to display it at.  Use one of the constants in the section above to set it.  The default is `LOG_LEVEL_FAIL_ONLY` which means the output will always be visible.  
+The `gut.p` method allows you to print information that is indented under the test output.  This output appears wherever GUT sends output (gui, terminal, console).  It has an optional 2nd parameter that sets which log level to display it at.  Use one of the constants in the section above to set it.  The default is `LOG_LEVEL_FAIL_ONLY` which means the output will always be visible.
+```
+# From within your tests
+gut.p('hello')
+gut.p('world', gut.LOG_LEVEL_ALL_ASSERTS)
+```

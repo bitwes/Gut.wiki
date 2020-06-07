@@ -8,7 +8,6 @@ All sample code listed for the methods can be found here in [test_readme_example
 [get_call_parameters](#get_call_parameters) |
 [get_signal_emit_count](#get_signal_emit_count) |
 [get_signal_parameters](#get_signal_parameters) |
-[gut.p](#gut_p) |
 [ignore_method_when_doubling](#ignore_method_when_doubling) |
 [pause_before_teardown](#pause_before_teardown) |
 [pending](#pending) |
@@ -19,9 +18,18 @@ All sample code listed for the methods can be found here in [test_readme_example
 [yield_for](#yield_for) |
 [yield_to](#yield_to) |
 
+# Gut Utilities
+These methods exist on the GUT instance, and not in `test.gd`.  They must all be prefixed with `gut.`.
 
-
+|
+[gut.directory_delete_files]()|
+[gut.file_delete]()|
+[gut.file_touch]()|
+[gut.is_file_empty]()|
+[gut.p](#gut_p) |
+|
 # Assertions
+|
 [assert_accessors](#assert_accessors) |
 [assert_almost_eq](#assert_almost_eq) |
 [assert_almost_ne](#assert_almost_ne) |
@@ -592,7 +600,6 @@ func test_assert_file_not_empty():
 	assert_file_not_empty('user://some_test_file') # FAIL
 ```
 #### <a name="assert_is"> assert_is(object, a_class, text)
-__Formerly known as `assert_extends`__<br/>
 Asserts that "object" extends "a_class".  object must be an instance of an object.  It cannot be any of the built in classes like Array or Int or Float.  a_class must be a class, it can be loaded via load, a GDNative class such as Node or Label or anything else.
 
 ``` python
@@ -845,7 +852,6 @@ func test_assert_has_method():
 	assert_has_method(some_class, 'method_does_not_exist')
 ```
 #### <a name="assert_accessors"> assert_accessors(obj, property, default, set_to)
-__Formerly known as `assert_get_set_methods`.__<br/>
 I found that making tests for most getters and setters was repetitious and annoying.  Enter `assert_accessors`.  This assertion handles 80% of your getter and setter testing needs.  Given an object and a property name it will verify:
  * The object has a method called `get_<PROPERTY_NAME>`
  * The object has a method called `set_<PROPERTY_NAME>`

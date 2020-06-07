@@ -1,11 +1,9 @@
 ## Installing from Download
-Download and extract the zip from the [releases](https://github.com/bitwes/gut/releases) or from the [Godot Asset Library](https://godotengine.org/asset-library/asset/54).  
+Download and extract the zip from the [releases](https://github.com/bitwes/gut/releases) or from the [Godot Asset Library](https://godotengine.org/asset-library/asset/54).
 
 Extract the zip and place the `gut` directory into your `addons` directory in your project.  If you don't have an `addons` folder at the root of your project, then make one and THEN put the `gut` directory in there.
 
 ## Installing from in-editor Godot Asset Lib
-__3.0 NOTE__ The latest version of Gut still works with 3.0 but you won't find it in the Asset Library (you can only associate a single version with a plugin).  Instead install by downloading from Github.
-
 Follow the instructions or checkout this tutorial by Rainware:  https://www.youtube.com/watch?v=vBbqlfmcAlc
 
 1.  Click the AssetLib button at the top of the editor
@@ -40,6 +38,7 @@ The next few steps cover the suggested configuration.  Feel free to deviate wher
 That's it.  The next step is to make some tests.
 
 ## Where to next?
+* [Quick Start](Quick-Start)
 * [Creating Tests](https://github.com/bitwes/Gut/wiki/Creating-Tests)<br/>
 * [Gut Settings and Methods](https://github.com/bitwes/Gut/wiki/Gut-Settings-And-Methods)
 * [Command Line](https://github.com/bitwes/Gut/wiki/Command-Line)
