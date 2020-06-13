@@ -39,10 +39,10 @@ All test scripts must extend the test class.
 * `extends "res://addons/gut/test.gd"`
 
 Each test script has optional setup and teardown methods that you can provide an implementation for.  These are called by Gut at various stages of execution.  They take no parameters.
- * `before_each()`:  Ran before each test
- * `after_each()`:  Ran after each test
- * `before_all()`:  Ran before any test is run
- * `after_all()`:  Ran after all tests have run
+ * `before_each()`:  Runs before each test.
+ * `after_each()`:  Runs after each test.
+ * `before_all()`:  Runs once before any test starts running.
+ * `after_all()`:  Runs once after all tests finish running.
 
 All tests in the test script must start with the prefix `test_` in order for them to be run.  The methods must not have any parameters.
 * `func test_this_is_only_a_test():`
@@ -52,7 +52,7 @@ Each test should perform at least one assert or call `pending` to indicate the t
 A list of all `asserts` and other helper functions available in your test script can be found in [Methods](https://github.com/bitwes/Gut/wiki/Methods).  There's also some helpful methods in the Gut object itself.  They are listed in [Gut Settings and Methods](https://github.com/bitwes/Gut/wiki/Gut-Settings-And-Methods)
 
 # Inner Test Classes
-You can group tests together using Inner Classes. These classes must start with the prefix `'Test'` (this is configurable) and must also extend `res://addons/gut/test.gd`.  You cannot create Inner Test Classes inside Inner Test Classes.  More info can be found at [Inner Test Classes](https://github.com/bitwes/Gut/wiki/Inner-Test-Classes).
+You can group tests together using Inner Classes. These classes must start with the prefix `'Test'` (this is configurable) and they must also extend `res://addons/gut/test.gd`.  You cannot create Inner Test Classes inside Inner Test Classes.  More info can be found at [Inner Test Classes](https://github.com/bitwes/Gut/wiki/Inner-Test-Classes).
 
 ## Simple Example
 ```
