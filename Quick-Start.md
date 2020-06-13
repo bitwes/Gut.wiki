@@ -117,3 +117,15 @@ var my_obj = load('res://my_obj.gd').new()
 yield(yield_to(my_obj, 'some_signal', 3), YIELD)
 ```
 More info about yielding can be found [[here|Yielding]]
+
+# [Memory Management](Memory-Management)
+Call `autofree` on anything you want to be automatically freed up after your test.  This returns whatever you pass it so you can save a line of code.
+```
+var my_node = autofree(Node.new())
+```
+
+Orphan counts are displayed after each test/script that generates orphans and at the end of the run.  If you don't see output, then you don't have any orphans!  You can disable this feature if you want.
+
+All objects created with `double` or `partial_double` are freed automatically.  Anything passed to `add_child` in your test is freed after the test.
+
+You can assert you didn't make any new orphans with `assert_no_new_orphans`.  `assert_no_new_orphans` doesn't know about `autofree` and is run before these objects are freed.
