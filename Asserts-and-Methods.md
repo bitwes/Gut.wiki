@@ -4,6 +4,10 @@ All sample code listed for the methods can be found here in [test_readme_example
 
 # Utilities
 |
+[add_child_autofree](#add_child_autofree)|
+[add_child_autoqfree](#add_child_autoqfree)|
+[autofree](#autofree)|
+[autoqfree](#autoqfree)|
 [double](#double) |
 [get_call_parameters](#get_call_parameters) |
 [get_signal_emit_count](#get_signal_emit_count) |
@@ -19,7 +23,7 @@ All sample code listed for the methods can be found here in [test_readme_example
 [yield_to](#yield_to) |
 
 # Gut Utilities
-These methods exist on the GUT instance, and not in `test.gd`.  They must all be prefixed with `gut.`.
+These methods exist on the GUT instance, and not in `test.gd`.  They must all be prefixed with `gut`.
 
 |
 [gut.directory_delete_files]()|
@@ -27,7 +31,7 @@ These methods exist on the GUT instance, and not in `test.gd`.  They must all be
 [gut.file_touch]()|
 [gut.is_file_empty]()|
 [gut.p](#gut_p) |
-|
+
 # Assertions
 |
 [assert_accessors](#assert_accessors) |
@@ -887,7 +891,19 @@ func test_assert_accessors():
   # 2 FAILING
   assert_accessors(some_class, 'does_not_exist', 'does_not', 'matter')
 ```
-#### <a name="assert_no_new_orphans">assert_no_new_orphans
+#### <a name="add_child_autofree"> add_child_autofree(object)
+Calls `add_child` and `autofree` with the passed in object and returns it.  See [Memory Management](Memory-Management) page for more details.
+
+#### <a name="add_child_autoqfree">add_child_autoqfree(object)
+Calls `add_child` and `autoqfree` with the passed in object and returns it.  See [Memory Management](Memory-Management) page for more details.
+
+#### <a name="autofree">autofree(object)
+Marks an object so that `free` will be called on it after the test finishes.  Returns the object passed in.  See [Memory Management](Memory-Management) page for more details.
+
+#### <a name="autoqfree">autoqfree(object)
+Marks an object so that `queue_free` will be called on it after the test finishes.  Returns the object passed in.  See [Memory Management](Memory-Management) page for more details.
+
+#### <a name="assert_no_new_orphans">assert_no_new_orphans(text='')
 This method will assert that no orphaned nodes have been introduced by the test when the assert is executed.  See the [Memory Management](Memory-Management#testing_for_leaks) page for more infomration.
 
 #### <a name="gut_p"> gut.p(text, level=0, indent=0)
