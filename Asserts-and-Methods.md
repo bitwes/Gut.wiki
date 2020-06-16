@@ -53,6 +53,7 @@ These methods exist on the GUT instance, and not in `test.gd`.  They must all be
 [assert_is](#assert_is) |
 [assert_lt (less than)](#assert_lt) |
 [assert_ne (not equal)](#assert_ne) |
+[assert_no_new_orpahns](#assert_no_new_orphans)|
 [assert_not_called](#assert_not_called) |
 [assert_not_connected](#assert_not_connected) |
 [assert_not_freed](#assert_not_freed) |
@@ -886,6 +887,9 @@ func test_assert_accessors():
   # 2 FAILING
   assert_accessors(some_class, 'does_not_exist', 'does_not', 'matter')
 ```
+#### <a name="assert_no_new_orphans">assert_no_new_orphans
+This method will assert that no orphaned nodes have been introduced by the test when the assert is executed.  See the [Memory Management](Memory-Management#testing_for_leaks) page for more infomration.
+
 #### <a name="gut_p"> gut.p(text, level=0, indent=0)
 Print info to the GUI and console (if enabled).  You can see examples if this in the sample code above.  In order to be able to spot check the sample code, I print out a divider between the passing and failing tests.
 

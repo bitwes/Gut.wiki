@@ -1,21 +1,24 @@
 
 # Overview
+Starting in 7.0.0 GUT provides utilities for tracking down memory leaks and managing test objects.  These features include:
+* Printing the count of orphans created by a test
+* Methods to ease freeing objects
+  * `autofree`
+  * `autoqfree`
+  * `add_child_autofree`
+  * `add_child_autoqfree`
+
+At the [bottom of the page](#memory_mgmt) is my attempt to describe how Godot does memory management.  If any of these sections seem confusing, read that part first.  The [Godot docs](https://docs.godotengine.org/en/stable/getting_started/scripting/gdscript/gdscript_basics.html#memory-management) have some infomration.  Also, here's a [tutorial](https://www.youtube.com/watch?v=cl2PxGkpJdo) on memory management I found.
 
 
-# Viewing Orphans and Stray Nodes
+# GUT Orphan Count
+GUT, by default, will print a count of any orphans that are created by a test.  Depending on the log level these counts will appear after each test or may just appear after each script.  GUT counts the orphans before each test and warns when the value changes when a test is done.  These counts are summed up for each script as well and a grand total is printed at the end of the run.  You can disable this feature if you want to.
 
+Godot considers an object to be orphaned if it extends `Object` (but not `Reference`) and has not been added to the tree.  Godot provides the `print_stray_nodes` which will print a list of all nodes (and their children) that are not in the tree.  This information is a bit cryptic and can only be printed to the console and command line.  You can also use the `Performance` object to get a count of orphans at any particular time.
+```
+var count = Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)
+```
 
-
-# Automatically Freed Objects
-To help with freeing up objects GUT will automatically free the following objects at the end of the test.
-* [Doubles](Doubles)
-* [Partial Doubles](Partial-Doubles)
-
-Calling `autofree` with one of these objects, or manually freeing them yourself will not have any adverse effects.
-
-Although objects added with `add_child` will not show up as orphans, they do take up space and you may have assumed that these would be freed right away anyhow.  Due to how GUT handles tests, these children would not be freed until the end of the run which can suck up memory and it pollutes the output of `print_stray_nodes`.  GUT now frees them when the test is over.  Specifically GUT will free these after `after_each` is called but before the orphan count is printed.  This also occurs before `after_all`.
-
-If you need to add a child that will not be freed you can add it to the root node via `get_tree().get_root().add_child(...)` or you can use the GUT method `add_persistant_child()`.  You will have to free these objects up yourself.
 
 # Freeing Test Objects
 Freeing up objects in your tests is tedious.  It adds additional lines of code that don't add anything to the test.  To aid in this GUT provides the `autofree` and `autoqfree` functions.  Anything passed to these methods will be freed up after the test runs.  These methods also `return` whatever is passed into them so you can chain them together to cut down on space.
@@ -27,19 +30,38 @@ assert_null(autofree(Foo.new()).get_value(), 'default value is null')
 ```
 `autofree` will call `free` on the object (if it is valid to) at the end of the test.  `autoqfree` will call `queue_free` on the object at the end of the test.  These objects are freed before the orphans are counted and will now show up in the count.
 
-* oprhan count
-* `assert_no_new_orphans`
-* `autofree`
-* `autoqfree`
+These functions can be used in a test or the `before_each` but should NOT be used in `before_all`.  If you create an object in `before_all` you must free it yourself in `after_all`.  Using either flavor of `autofree` in `before_all` will cause the object to be freed after the first test is run.
 
-# Testing for Leaks
+
+# Using `add_child` in Tests
+When you call `add_child` from within a test the object is added as a child of the test script.  The test script is a child of the GUT gui.  Any child you add to a test will not be freed until the end of the test run.  GUT holds onto the test scripts until the end for summary inforation.  GUT will output a warning if a test script has children when it finishes running.
+
+It is best to free any children you add in a test in that same test.  To make this a little easier GUT has two helper functions that will add the child and free the child after the test.  These are `add_child_autofree` and `add_child_autoqfree`.  These work the same way ass `autofree` and `autoqfree` but take the additional step of calling `add_child`.  These methods also return whatever is passed to them so you can cut down on lines of code.
+```
+func test_foo():
+  var node = add_child_autofree(Node.new())
+  var node2 = add_child_autoqfree(Node.new())
+```
+
+These functions can be used in a test or the `before_each` but should NOT be used in `before_all`.  If you have an object you want to add as a child in `before_all` you must free it yourself in `after_all`.  Using either flavor of `add_child_autofree` in `before_all` will cause the object to be freed after the first test is run.
+
+
+# Automatically Freed Objects
+To help with freeing up objects GUT will automatically free the following objects at the end of the test.
+* [Doubles](Doubles)
+* [Partial Doubles](Partial-Doubles)
+
+Calling `autofree` with one of these objects, or manually freeing them yourself will not have any adverse effects.
+
+
+# <a name="testing_for_leaks">Testing for Leaks
 GUT provides the `assert_no_new_orphans` method that will assert that the test has not created any new orphans.  Using this can be a little tricky in complicated test scripts.
 
-`assert_no_new_orphans` strictly validates that at the time it executes the count of of orphans found is the same as before the test was run.  The "before" count is taken before `before_each` is called.  For this reason, it is suggested that these types of tests are done in an [Inner Test Class](Inner-Test-Classes) or standalone script with no extra bells or whistles.
+`assert_no_new_orphans` strictly validates that at the time it executes the count of of orphans found is the same as before the test was run.  The "before" count is taken prior to executing `before_each`.  It is recommended that these types of tests are done in an [Inner Test Class](Inner-Test-Classes) or standalone script where it is less likely that a `before_each` or `before_all` would introduce orphans causing false positives.
 
 `assert_no_new_orphans` cannot take into account anything you have called `autofree` on.  For one, it's impossible, and it wouldn't tell you much since freeing that object could cause leaks.
 
-A good memory leak test will create an object, free it, and then verify that you have not created any new orphans.  Based on some bad practices I've done myself I would advise creating tests with and without a parent as appropriate.
+A standard memory leak test will create an object, free it, and then verify that you have not created any new orphans.  Based on some bad practices I've done myself I would advise creating tests with and without using `add_child`.
 
 ```python
 # res://test/unit/test_foo.gd
@@ -61,3 +83,50 @@ class TestLeaks:
         to_free.free()
         assert_no_new_orphans()
 ```
+
+
+
+# <a name="memory_mgmt">Godot Memory Management
+Godot treats `Object` and `Reference` instances differently for memory management.  The confusing part is that `Reference` extends `Object`.  Most of the time you don't have to worry about anything that extends `Reference`.  But if it extends `Object` (and not `Reference`) you must free it yourself or it, and all its parts, will stay around until you exit the game.
+
+#### Reference
+Any class/script that extends Reference is managed via reference counts.  As you add variables that "point" to an object, the reference count increases.  As these variables go out of scope or changed the reference count is decreased.  When the count hits 0, the object is freed automatically.
+
+For the most part you don't have to worry about this.  It just works.  These reference counts can become an indirect leak if you do not free an `Object` that has variables pointing to `Reference` instances.  References can become leaks if there are cyclical references of objects that prevent each other from being freed.  `weakref` is useful in these cases.  Currently there is no way to get any additional information about instances of Reference from the engine.
+
+```
+# makes a new Reference object and returns a reference to it.  The reference
+# count is now 1
+var ref1 = Reference.new() # lets call this [Reference:1]
+# Make another variable that "points" to the object above.
+var ref1_1 = ref1 # [Reference:1] now has a reference count of 2
+
+if(true):
+  var ref_in_if = ref1 # now the count is 3
+
+# now we are back to 2 since ref_in_if went out of scope
+print('out of if')
+
+ref1_1 = null # the count is now 1
+ref1 = null # [Reference:1] will now be freed
+```
+
+#### Weakref
+There can be situations where cyclical references will prevent a `Reference` from being freed.  To help in these situations Godot has the [`weakref`](https://docs.godotengine.org/en/stable/classes/class_weakref.html) function.
+
+The `weakref` function will return you an object that points to a reference but does not increase the reference count.  This allows you to point at an object without preventing it from being freed automatically.  You must take this into account though and verify that the object still exists when you want to get the reference back out of the `weakref`.
+```
+var foo = Foo.new() # where Foo extends Reference
+foo.set_bar('hello world')
+var wref = weakref(foo)
+
+...
+
+# this line increases the reference count until ref_of_wref goes out of scope
+var ref_of_wref = wref.get_ref()
+if(is_instance_valid(ref_of_wref)):
+  print(ref_of_wref.get_bar()) # prints 'hello world' if ref hasn't been freed already.
+```
+
+#### Object (except Reference)
+Anything that extends `Object` (directly or indirectly) but DOES NOT extend `Reference` must be freed manually.  Any of these objects that are not in the main tree are considered orphaned.  Any children of these objects are also considered orphans.  You can free these objects by calling `free` or `queue_free`.  You can see a list of orphans by using `print_stray_nodes`.
