@@ -31,14 +31,14 @@ The next few steps cover the suggested configuration.  Feel free to deviate wher
 	* Click "Add/Create Node"
 	* type "Gut"
 	* press enter.
-1.  Configure Gut to find your tests.  Select it in the Scene Tree and set the following settings in the Inspector:
+1.  [Configure Gut](Gut-Settings-And-Methods) to find your tests.  Select it in the Scene Tree and set the following settings in the Inspector:
 	* In the `Directory1` setting enter `res://test/unit`
 	* In the `Directory2` setting enter `res://test/integration`
 
 That's it.  The next step is to make some tests.
 
 ## Where to next?
+* [Gut Settings and Methods](Gut-Settings-And-Methods)
 * [Quick Start](Quick-Start)
-* [Creating Tests](https://github.com/bitwes/Gut/wiki/Creating-Tests)<br/>
-* [Gut Settings and Methods](https://github.com/bitwes/Gut/wiki/Gut-Settings-And-Methods)
-* [Command Line](https://github.com/bitwes/Gut/wiki/Command-Line)
+* [Creating Tests](Creating-Tests)<br/>
+* [Command Line](Command-Line)

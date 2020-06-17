@@ -26,7 +26,10 @@ The following settings are accessible in the Editor under "Script Variables"
 
 
 ## <a name="gut_methods"> Methods for Configuring the Execution of Tests
-These methods would be used inside the scene you created at `res://test/tests.tcn`.  These methods can be called against the Gut node you created.  Most of these are not necessary anymore since you can configure Gut in the editor but they are here if you want to use them.  Simply put `get_node('Gut').` in front of any of them.
+__When interacting with the GUT scene you must wait until it has completed initialization.  GUT will emit the `gut_ready` signal.  Do not interact with GUT until this signal has been emitted.__
+
+These methods would be used inside the scene you created at `res://test/tests.tcn`.  These methods can be called against the Gut node you created.  Most of these are not necessary anymore since you can configure Gut in the editor but they are here if you want to use them.
+
 
 <i>__**__ indicates the option can be set via the editor</i>
 * `add_script(script, select_this_one=false)` add a script to be tetsted with test_scripts
