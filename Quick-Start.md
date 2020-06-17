@@ -6,7 +6,7 @@ This page contains brief descrptions of many of GUT's features.  Each section ha
 * [Partial Doubles](#partial_doubles)
 * [Parameterized Tests](#parameterized_tests)
 * [Yielding](#yielding)
-* [Leak Testing and Memory Management](#memory_management)
+* [Memory Leak Testing and Memory Management](#memory_management)
 
 
 # <a name = "setup"> Setup
@@ -162,13 +162,13 @@ All of the magic of `yield_to`, `yield_for` and the `YIELD` constant is covered 
 [More Information](Memory-Management)
 
 Call `autofree` or `autoqfree` on anything you want to be automatically freed up after your test.  These return whatever you pass it so you can save a line of code!
-```
+```python
 var my_node = autofree(Node.new())
 ```
 `autofree` calls `free` on the object and `autoqfree` calls `queue_free`.
 
 If you plan to add your object to the tree you can use the `add_child_autofree` and `add_child_autoqfree` methods to add them as a child of the test script and free them at the end of the test.
-```
+``` python
 var my_node = add_child_autofree(Node2D.new())
 ```
 
@@ -177,3 +177,10 @@ Orphan counts are displayed after each test/script that generates orphans and at
 All objects created with `double` or `partial_double` are freed automatically.
 
 You can assert you didn't make any new orphans with `assert_no_new_orphans`.  `assert_no_new_orphans` doesn't know about objects passed to `autofree` so they will be counted if they are not in the tree.
+```python
+func test_freeing():
+	var node = Node.new()
+	assert_no_new_orphans('this one fails')
+	node.free()
+	assert_no_new_orphans('this one passes')
+```

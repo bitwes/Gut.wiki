@@ -28,7 +28,7 @@ var node = autofree(Node.new())
 var bar_scene = autofree(load('res://bar.tscn').instance())
 assert_null(autofree(Foo.new()).get_value(), 'default value is null')
 ```
-`autofree` will call `free` on the object (if it is valid to) at the end of the test.  `autoqfree` will call `queue_free` on the object at the end of the test.  These objects are freed before the orphans are counted and will now show up in the count.
+`autofree` will call `free` on the object (if it is valid to) at the end of the test.  `autoqfree` will call `queue_free` on the object at the end of the test.  These objects are freed before the orphans are counted and will now show up in the count.  If `autoqfree` is called at anytime during a test GUT will pause briefly to give the `queue_free` time to execute, then it will count orphans.
 
 These functions can be used in a test or the `before_each` but should NOT be used in `before_all`.  If you create an object in `before_all` you must free it yourself in `after_all`.  Using either flavor of `autofree` in `before_all` will cause the object to be freed after the first test is run.
 
@@ -83,14 +83,22 @@ class TestLeaks:
         to_free.free()
         assert_no_new_orphans()
 ```
-
+If you must use `queue_free` instead of `free` in your test then you will have to pause before asserting that no orphans have been created.  You can do this with `yield`
+``` python
+func test_no_orphans_queue_free();
+  var node = Node.new()
+  node.queue_free()
+  assert_no_new_orphans('this will fail')
+  yield(yield_for(.2), YIELD)
+  assert_no_new_orphans('this one passes')
+```
 
 
 # <a name="memory_mgmt">Godot Memory Management
 Godot treats `Object` and `Reference` instances differently for memory management.  The confusing part is that `Reference` extends `Object`.  Most of the time you don't have to worry about anything that extends `Reference`.  But if it extends `Object` (and not `Reference`) you must free it yourself or it, and all its parts, will stay around until you exit the game.
 
 #### Reference
-Any class/script that extends Reference is managed via reference counts.  As you add variables that "point" to an object, the reference count increases.  As these variables go out of scope or changed the reference count is decreased.  When the count hits 0, the object is freed automatically.
+Any class/script that extends Reference is managed via reference counts.  As you add variables that "point" to an object, the reference count increases.  As these variables go out of scope or are changed the reference count is decreased.  When the count hits 0, the object is freed automatically.
 
 For the most part you don't have to worry about this.  It just works.  These reference counts can become an indirect leak if you do not free an `Object` that has variables pointing to `Reference` instances.  References can become leaks if there are cyclical references of objects that prevent each other from being freed.  `weakref` is useful in these cases.  Currently there is no way to get any additional information about instances of Reference from the engine.
 
