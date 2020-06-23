@@ -8,6 +8,8 @@ Anything you `double` __must__ have an `_init` method that either takes 0 parame
 
 You can also create a [Partial Double](https://github.com/bitwes/Gut/wiki/Partial-Doubles) which will act exactly like its source object but you can spy and stub any method.  It's like the inverse of a double.
 
+__NOTE__ As of 7.0.0, in an attempt to help tests create less orphans, all Doubles and Partial Dobules are freed when a test finishes.  This means you do not have to free them manually and you should not use them in `before_all`.
+
 ### Doubling a Script
 To double a script just give it a path or an already loaded script.
 ``` python

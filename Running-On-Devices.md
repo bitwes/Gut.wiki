@@ -52,5 +52,7 @@ Gut also has methods that you can use to have full control over when and where y
 
 `export_tests` and `import_tests` will use any path you give them or the value set by `set_export_path` if no path is passed.
 
-## Logging and Viewing Logs
+## <a name="logging">Logging and Viewing Logs
 If you enable file logging in ProjectSettings->Logging->FileLogging then output will be put into the `user://logs` directory by default.  GUT has a built-in file viewer in the extra options button on the right of the dialog.  This allows you to view logs or any other user file from GUT.
+
+[[https://raw.githubusercontent.com/wiki/bitwes/Gut/images/view_user_files.png|alt=view_user_files]]

@@ -23,8 +23,7 @@ func generate_bar_params():
   # some logic to create an array of values
   return the_array_we_made
 
-func test_bar(params=use_parameters(
-    generate_bar_params())):
+func test_bar(params=use_parameters(generate_bar_params())):
   # make assertions using params like in test_foo
   pass
 ```
@@ -63,4 +62,4 @@ func test_foo(p = use_parameters(params)):
 ```
 
 ### Others?
-That's all the solid ideas I had for helpers.  If you would like to see another parameterized test parameter helper factory method make an issue!
+If you have an idea for a helper please create an [issue on Github](https://github.com/bitwes/Gut/issues).

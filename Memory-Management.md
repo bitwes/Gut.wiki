@@ -1,6 +1,18 @@
 
 # Overview
-Starting in 7.0.0 GUT provides utilities for tracking down memory leaks and managing test objects.  These features include:
+You may have noticed errors similar to this at the end of your run:
+```sh
+ERROR: ~List: Condition "_first != __null" is true.
+   At: ./core/self_list.h:112.
+WARNING: cleanup: ObjectDB Instances still exist!
+   At: core/object.cpp:2071.
+ERROR: clear: Resources Still in use at Exit!
+   At: core/resource.cpp:476.
+```
+These indicate that when the tests finished running there were existing objects that had not been freed.  As of 7.0.0 GUT no longer causes any leaks on its own.
+
+Starting in 7.0.0 GUT also provides utilities for tracking down memory leaks and managing test objects.  These features include:
+
 * Printing the count of orphans created by a test
 * Methods to ease freeing objects
   * `autofree`
@@ -45,6 +57,8 @@ func test_foo():
 
 These functions can be used in a test or the `before_each` but should NOT be used in `before_all`.  If you have an object you want to add as a child in `before_all` you must free it yourself in `after_all`.  Using either flavor of `add_child_autofree` in `before_all` will cause the object to be freed after the first test is run.
 
+# Freeing Globals
+You can use a [post-run hook](Hooks#postrun) to clean up any global objects you have created.  If you are running your tests through a scene then you may have to recreate these objects if you want to be able to perform multiple test runs through the GUI.  You could use a [pre-run hook](Hooks#prerun) to do this, but it all starts getting messy at that point.
 
 # Automatically Freed Objects
 To help with freeing up objects GUT will automatically free the following objects at the end of the test.

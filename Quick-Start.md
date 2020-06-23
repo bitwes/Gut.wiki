@@ -123,7 +123,7 @@ assert_called(double_bar, 'other_thing')
 ```
 
 # <a name="parameterized_tests">Parameterized Tests
-[More Information](ParameterizedTests)
+[More Information](Parameterized-Tests)
 
 You can create tests that will be run multiple times and be passed multiple values.
 * The test must have one and only one parameter.
@@ -183,4 +183,13 @@ func test_freeing():
 	assert_no_new_orphans('this one fails')
 	node.free()
 	assert_no_new_orphans('this one passes')
+
+# If you queue_free then you have to wait for it to be freed.
+func test_queue_freeing():
+	var node = Node.new()
+	node.queue_free()
+	assert_no_new_orphans('this one fails')
+	yield(yield_for(.1), YIELD)
+	assert_no_new_orphans('this one passes')
+
 ```

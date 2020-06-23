@@ -1,7 +1,5 @@
-## Installing from Download
-Download and extract the zip from the [releases](https://github.com/bitwes/gut/releases) or from the [Godot Asset Library](https://godotengine.org/asset-library/asset/54).
-
-Extract the zip and place the `gut` directory into your `addons` directory in your project.  If you don't have an `addons` folder at the root of your project, then make one and THEN put the `gut` directory in there.
+# Install
+GUT is a Godot Plugin.  You can download it directly or install it from the Asset Lib in the Godot Editor.
 
 ## Installing from in-editor Godot Asset Lib
 Follow the instructions or checkout this tutorial by Rainware:  https://www.youtube.com/watch?v=vBbqlfmcAlc
@@ -14,31 +12,45 @@ Follow the instructions or checkout this tutorial by Rainware:  https://www.yout
 1.  Click the 3rd "Install" button.
 1.  You did it!
 
+Finish the install by following the instructions in [Setup](#setup) below.
 
-## Setup
-###### Activate
+## Installing Download
+Download and extract the zip from the [releases](https://github.com/bitwes/gut/releases) or from the [Godot Asset Library](https://godotengine.org/asset-library/asset/54).
+
+Extract the zip and place the `gut` directory into your `addons` directory in your project.  If you don't have an `addons` folder at the root of your project, then make one and THEN put the `gut` directory in there.
+
+Finish the install by following the instructions in [Setup](#setup) below.
+
+# <a name="setup">Setup
+#### Activate
 1.  From the menu choose Project->Project Settings, click the Plugins tab and activate Gut.
 
-###### Setup Your Project to Run Tests
+#### Setup Your Project to Run Tests
 The next few steps cover the suggested configuration.  Feel free to deviate where you see fit.
 
 1.  Create directories to store your tests and test related code
 	* `res://test`
 	* `res://test/unit`
 	* `res://test/integration`
+
+You can run test through a scene or from the [Command Line](Command-Line).  The next instructions are for running with a scene.
+
 1.  Create a scene that will use Gut to run your tests at `res://test/tests.tscn`
 	* Add a Gut object the same way you would any other object.
 	* Click "Add/Create Node"
 	* type "Gut"
 	* press enter.
-1.  [Configure Gut](Gut-Settings-And-Methods) to find your tests.  Select it in the Scene Tree and set the following settings in the Inspector:
+1.  Configure Gut to find your tests.  Select it in the Scene Tree and set the following settings in the Inspector:
 	* In the `Directory1` setting enter `res://test/unit`
 	* In the `Directory2` setting enter `res://test/integration`
+
+A full description of all GUT settings can be found [here](Gut-Settings-And-Methods).
 
 That's it.  The next step is to make some tests.
 
 ## Where to next?
-* [Gut Settings and Methods](Gut-Settings-And-Methods)
-* [Quick Start](Quick-Start)
 * [Creating Tests](Creating-Tests)<br/>
 * [Command Line](Command-Line)
+* [Gut Settings and Methods](Gut-Settings-And-Methods)
+* [Quick Start](Quick-Start)
+

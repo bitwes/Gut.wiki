@@ -7,7 +7,7 @@ All Hook scripts must inherit from [`res://addons/gut/hook_scirpt.gd`](https://g
 
 All Hook scripts have access to the GUT instance that is running the tests via the `gut` property defined in `hook_script.gd`.  This is set after initializing the script.
 
-GUT executes the `run()` method in  each of the Hook scripts.  Place your  custom code in there.  
+GUT executes the `run()` method in  each of the Hook scripts.  Place your  custom code in there.
 
 **Note:** All Hook scripts are instantiated at the start of the run and later `run()` is called on each instance at the appropriate time.  The `_init()` method of your Hook Script will not have access to the GUT instance since it is set  later.
 
@@ -48,7 +48,7 @@ The `set_exit_code(code)` method will set an exit code that will be used when ru
 
 
 
-# Pre-Run Hook
+# <a name="prerun"> Pre-Run Hook
 The pre-run hook is run just before any tests are executed.  This can be useful in setting global variables or performing any setup required for all your tests.
 
 The post-run hook can access the pre-run hook instance via `gut.get_pre_run_script_instance()`.
@@ -63,7 +63,7 @@ The post-run hook can access the pre-run hook instance via `gut.get_pre_run_scri
 
 
 
-# Post-Run Hook
+# <a name="postrun">Post-Run Hook
 The post-run hook is run after all tests are run and all output has been generated.  The post-run hook can access the pre-run script instance (if one was specified) via `gut.get_pre_run_script_instance()`.
 
 The post-run hook could be useful in writing files used by CICD pipelines to verify the status fo the run.
