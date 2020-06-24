@@ -1,8 +1,8 @@
 # Gut 7.0.0
 GUT (Godot Unit Test) is a utility for writing tests for your Godot Engine game.  It allows you to write tests for your gdscripts in gdscript.
 
-### Godot 3.1.x, 3.2 Compatible.
-* As of version 6.8.1 Gut is compatible with version 3.2.x as well as 3.1.x.
+### Godot 3.2
+* As of version 7.0.0 GUT requires Godot 3.2.  Version 6.8.x is 3.1 compatible.
 
 
 # Getting Started
