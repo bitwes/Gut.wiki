@@ -906,7 +906,7 @@ Marks an object so that `queue_free` will be called on it after the test finishe
 #### <a name="assert_no_new_orphans">assert_no_new_orphans(text='')
 This method will assert that no orphaned nodes have been introduced by the test when the assert is executed.  See the [Memory Management](Memory-Management#testing_for_leaks) page for more infomration.
 
-#### <a name="gut_p"> gut.p(text, level=0, indent=0)
+#### <a name="gut_p"> gut.p(text, level=0)
 Print info to the GUI and console (if enabled).  You can see examples if this in the sample code above.  In order to be able to spot check the sample code, I print out a divider between the passing and failing tests.
 
 #### <a name="pause_before_teardown"> pause_before_teardown()
