@@ -112,7 +112,7 @@ var called_with_4 = get_call_parameters(double_foo, 'call_me', 4))
 ```
 
 # <a name="partial_doubles">Partial Doubles
-[More Information](Parial-Doubles)
+[More Information](Partial-Doubles)
 
 Partial doubles have all the same properties of a double except they retain the source functionality by default.  You can stub and spy on them just like a double, but anything not stubbed will behave as if it wasn't a double.
 ```python
