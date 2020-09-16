@@ -116,9 +116,13 @@ var called_with_4 = get_call_parameters(double_foo, 'call_me', 4))
 
 Partial doubles have all the same properties of a double except they retain the source functionality by default.  You can stub and spy on them just like a double, but anything not stubbed will behave as if it wasn't a double.
 ```python
-var double_bar = double('res://bar.tscn').instance()
+var double_bar = parital_double('res://bar.tscn').instance()
+# the foo method will do nothing always now
 stub(double_bar, 'foo').to_do_nothing()
+# the something method will return 27 when passed 32, 
+# but act normally when passed anything else.
 stub(double_bar, 'something').to_return(27).when_passed(32)
+# example of spying
 assert_called(double_bar, 'other_thing')
 ```
 
