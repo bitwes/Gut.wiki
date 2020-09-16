@@ -139,8 +139,8 @@ And, in a test, you double this class:
 Then:
 * You can stub `get_value`, `set_value`, `set_position`.
 * You __cannot__ stub `get_position` since this class does not implement it.  This will result in a runtime error.
-* You can use `assert_method_called(doubled, 'get_value')`
-* You __should not__ use `assert_method_called(doubled, 'get_position')`.  _You can but it will always return 0._
+* You can use `assert_method(doubled, 'get_value')`
+* You __should not__ use `assert_method(doubled, 'get_position')`.  _You can but it will always return 0._
 
 ## Specifics About The Doubled Object
 The doubled object that you get back will inherit from the object you specify.  This means that the object will have all the variables and Inner Classes defined in the object.  The variables will have the default values defined in the script.  Inner Classes in the source script will retain all of their functionality.  They are not doubled in any way.  This is because the Inner Classes that end up in your double are actually from the script it inherits from.  You can create doubles of specific Inner Classes but the Inner Classes in a doubled script are not altered in any way.
