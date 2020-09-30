@@ -4,11 +4,14 @@ All methods in a doubled object will return `null`.  You can change this behavio
 
 You can double Scripts, Inner Classes, and Packed Scenes.  Once you have a double, you can then call `new` or `instance` on it to create instances of a doubled object.
 
-Anything you `double` __must__ have an `_init` method that either takes 0 parameters or has defaults for all parameters.  Under the covers Gut will create an instance of the object you pass and then use Godot methods to get all the information about the object that Gut needs to create the double.
-
 You can also create a [Partial Double](https://github.com/bitwes/Gut/wiki/Partial-Doubles) which will act exactly like its source object but you can spy and stub any method.  It's like the inverse of a double.
 
 __NOTE__ As of 7.0.0, in an attempt to help tests create less orphans, all Doubles and Partial Dobules are freed when a test finishes.  This means you do not have to free them manually and you should not use them in `before_all`.
+
+### Requirements
+Anything you `double` __must__ have an `_init` method that either takes 0 parameters or has defaults for all parameters.  Under the covers Gut will create an instance of the object you pass and then use Godot methods to get all the information about the object that Gut needs to create the double.
+
+The `_init` method will always be called on the double when it is instantiated.  `_init` will retain its original functionality.  Godot will always call the `_init` method in the super's class.  Any methods of the double that are called by `_init` will not perform  any actions, but any code in _init will be run.
 
 ### Doubling a Script
 To double a script just give it a path or an already loaded script.
