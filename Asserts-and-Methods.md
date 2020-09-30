@@ -13,6 +13,8 @@ All sample code listed for the methods can be found here in [test_readme_example
 [get_signal_emit_count](#get_signal_emit_count) |
 [get_signal_parameters](#get_signal_parameters) |
 [ignore_method_when_doubling](#ignore_method_when_doubling) |
+[is_failing](#is_failing) |
+[is_passing](#is_passing) |
 [pause_before_teardown](#pause_before_teardown) |
 [pending](#pending) |
 [replace_node](#replace_node) |
@@ -72,8 +74,23 @@ These methods exist on the GUT instance, and not in `test.gd`.  They must all be
 [assert_string_ends_with](#assert_string_ends_with) |
 [assert_string_starts_with](#assert_string_starts_with) |
 [assert_true](#assert_true) |
-[assert_typeof]($assert_typeof) |
+[assert_typeof](#assert_typeof) |
+[fail_test](#fail_test) |
+[pass_test](#pass_test) |
 
+#### <a name="pass_test">pass_test(text)
+Useful when you don't have anything meaningful to assert.  This will mark the test as passing if it is not already failing.  Any failing asserts that occur after will cause the test to fail.
+```python
+func test_nothing():
+  pass_test('nothing tested, passing')
+```
+
+#### <a name="fail_test">fail_test(text)
+Useful when you need to fail a test but don't have a meaningful way to assert the condition you are testing.
+```python
+func test_this_test_just_fails():
+  fail_test('total unbridled failure')
+```
 
 #### <a name="pending"> pending(text="")
 flag a test as pending, the optional message is printed in the GUI
@@ -891,6 +908,13 @@ func test_assert_accessors():
   # 2 FAILING
   assert_accessors(some_class, 'does_not_exist', 'does_not', 'matter')
 ```
+
+#### <a name="is_passing">is_passing()
+Returns true if the test is passing as of the time of calling it.  This will return false if there haven't been any asserts or if any of the asserts are failing.  Usable in `after_each` but not `after_all`.
+
+#### <a name="is_failing">is_failing()
+Returns true if any failing asserts have occurred as of the time of calling it.  Usable in `after_each` but not `after_all`.
+
 #### <a name="add_child_autofree"> add_child_autofree(object)
 Calls `add_child` and `autofree` with the passed in object and returns it.  See [Memory Management](Memory-Management) page for more details.
 
