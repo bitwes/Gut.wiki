@@ -62,6 +62,7 @@ These methods exist on the GUT instance, and not in `test.gd`.  They must all be
 [assert_no_new_orpahns](#assert_no_new_orphans)|
 [assert_not_called](#assert_not_called) |
 [assert_not_connected](#assert_not_connected) |
+[assert_not_between](#assert_not_between) |
 [assert_not_freed](#assert_not_freed) |
 [assert_not_null](#assert_not_null) |
 [assert_not_typeof]($assert_not_typeof)|
@@ -219,6 +220,22 @@ assert_between(2.25, 2, 4.0) # PASS
 gut.p('-- failing --')
 assert_between('a', 'b', 'c') # FAIL
 assert_between(1, 5, 10) # FAIL
+```
+
+#### <a name="assert_not_between"> assert_not_between(got, expect_low, expect_high, text="")
+asserts that got <= expect_low or got >=  expect_high.
+``` python
+gut.p('-- passing --')
+assert_not_between(1, 5, 10) # PASS
+assert_not_between('a', 'b', 'd') # PASS
+assert_not_between('d', 'b', 'd') # PASS
+assert_not_between(10, 0, 10) # PASS
+assert_not_between(-2, -2, 10) # PASS
+
+gut.p('-- failing --')
+assert_not_between(5, 0, 10, 'Five shouldnt be between 0 and 10') # FAIL
+assert_not_between(0.25, -2.0, 4.0) # FAIL
+
 ```
 #### <a name="assert_almost_eq"> assert_almost_eq(got, expected, error_interval, text='')
 Asserts that `got` is within the range of `expected` +/- `error_interval`.  The upper and lower bounds are included in the check.  Verified to work with integers, floats, and Vector2.  Should work with anything that can be added/subtracted.
