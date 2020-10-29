@@ -9,6 +9,7 @@ All sample code listed for the methods can be found here in [test_readme_example
 [autofree](#autofree)|
 [autoqfree](#autoqfree)|
 [double](#double) |
+[get_non_matching_array_indexes](#get_non_matching_array_indexes) |
 [get_call_parameters](#get_call_parameters) |
 [get_signal_emit_count](#get_signal_emit_count) |
 [get_signal_parameters](#get_signal_parameters) |
@@ -102,18 +103,21 @@ pending()
 #### <a name="assert_eq"> assert_eq(got, expected, text="")
 assert got == expected and prints optional text
 ``` python
-var one = 1
-var node1 = Node.new()
-var node2 = node1
+func test_equals():
+	var one = 1
+	var node1 = Node.new()
+	var node2 = node1
 
-assert_eq(one, 1, 'one should equal one') # PASS
-assert_eq('racecar', 'racecar') # PASS
-assert_eq(node2, node1) # PASS
+	assert_eq(one, 1, 'one should equal one') # PASS
+	assert_eq('racecar', 'racecar') # PASS
+	assert_eq(node2, node1) # PASS
+	assert_eq([1, 2, 3], [1, 2, 3]) # PASS
 
-gut.p('-- failing --')
-assert_eq(1, 2) # FAIL
-assert_eq('hello', 'world') # FAIL
-assert_eq(self, node1) # FAIL
+	gut.p('-- failing --')
+	assert_eq(1, 2) # FAIL
+	assert_eq('hello', 'world') # FAIL
+	assert_eq(self, node1) # FAIL
+	assert_eq([1, 'two', 3], [1, 2, 3, 4]) # FAIL
 ```
 #### <a name="assert_ne"> assert_ne(got, not_expected, text="")
 asserts got != expected and prints optional text
@@ -1133,4 +1137,16 @@ func test_replace_node():
 	# Failing
 	assert_eq(scene.label, replace_label,
 	  'The variable "label" was set as onready so it will not be updated')
+```
+
+#### <a name="get_non_matching_array_indexes"> get_non_matching_array_indexes(array_1, array_2)
+This will return all indexes that are not the same in both arrays.  If the size of both arrays are different then any indexes missing in the other array are also included.
+
+```python
+func test_get_non_matching_array_indexes():
+	gut.p(get_non_matching_array_indexes([1, 2, 3], [1, 2,3])) # prints []
+	gut.p(get_non_matching_array_indexes([1, 2], [1, 2, 3])) # prints [2]
+	gut.p(get_non_matching_array_indexes([1, 2, 3], [1, 2])) # prints [2]
+	gut.p(get_non_matching_array_indexes([1, 'two', 3], [1, 2, 3])) # prints [1]
+	gut.p(get_non_matching_array_indexes(['1', '2', '3'], [1, 2, 3])) # prints [0, 1, 2]
 ```
