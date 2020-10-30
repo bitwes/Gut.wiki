@@ -39,6 +39,8 @@ These methods exist on the GUT instance, and not in `test.gd`.  They must all be
 [gut.p](#gut_p) |
 
 # Assertions
+<!-- Almost alphabetical list, "not" asserts are listed after their counterparts -->
+<!-- 1 assert per line unless there is a "not" version for easy sorting -->
 |
 [assert_accessors](#assert_accessors) |
 [assert_almost_eq](#assert_almost_eq) | [assert_almost_ne](#assert_almost_ne) |
@@ -79,7 +81,7 @@ These methods exist on the GUT instance, and not in `test.gd`.  They must all be
 
 
 #### <a name="pass_test">pass_test(text)
-Useful when you don't have anything meaningful to assert.  This will mark the test as passing if it is not already failing.  Any failing asserts that occur after will cause the test to fail.
+Useful when you don't have anything meaningful to assert.  Any failing asserts within the test will override this.
 ```python
 func test_nothing():
   pass_test('nothing tested, passing')
