@@ -140,6 +140,7 @@ assert_ne(two, 2) # FAIL
 assert_ne('one', 'one') # FAIL
 assert_ne('2', 2) # FAIL
 ```
+
 #### <a name="assert_gt"> assert_gt(got, expected, text="")
 assserts got > expected
 ``` python
@@ -157,6 +158,7 @@ assert_gt('a', 'a') # FAIL
 assert_gt(1.0, 1) # FAIL
 assert_gt(smaller, bigger) # FAIL
 ```
+
 #### <a name="assert_lt"> assert_lt(got, expected, text="")
 asserts got < expected
 ``` python
@@ -170,29 +172,36 @@ gut.p('-- failing --')
 assert_lt('z', 'x') # FAIL
 assert_lt(-5, -5) # FAIL
 ```
-#### <a name="assert_true"> assert_true(got, text="")
-asserts got == true
-``` python
-gut.p('-- passing --')
-assert_true(true, 'True should be true') # PASS
-assert_true(5 == 5, 'That expressions should be true') # PASS
 
-gut.p('-- failing --')
-assert_true(false) # FAIL
-assert_true('a' == 'b') # FAIL
+#### <a name="assert_true"> assert_true(got, text="")
+asserts got == true.
+``` python
+func test_true():
+	gut.p('-- passing --')
+	assert_true(true, 'True should be true') # PASS
+	assert_true(5 == 5, 'That expressions should be true') # PASS
+
+	gut.p('-- failing --')
+	assert_true(false) # FAIL
+	assert_true('a' == 'b') # FAIL
+	assert_true('b') # FAIL
+	assert_true(1)
 ```
 #### <a name="assert_false"> assert_false(got, text="")
 asserts got == false
 ``` python
-gut.p('-- passing --')
-assert_false(false, 'False is false') # PASS
-assert_false(1 == 2) # PASS
-assert_false('a' == 'z') # PASS
-assert_false(self.has_user_signal('nope')) # PASS
+func test_false():
+	gut.p('-- passing --')
+	assert_false(false, 'False is false') # PASS
+	assert_false(1 == 2) # PASS
+	assert_false('a' == 'z') # PASS
+	assert_false(self.has_user_signal('nope')) # PASS
 
-gut.p('-- failing --')
-assert_false(true) # FAIL
-assert_false('ABC' == 'ABC') # FAIL
+	gut.p('-- failing --')
+	assert_false(true) # FAIL
+	assert_false('ABC' == 'ABC') # FAIL
+	assert_false(null) # FAIL
+	assert_false(0)
 ```
 
 #### <a name="assert_null"> assert_null(got)
