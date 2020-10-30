@@ -977,7 +977,7 @@ class MovingNode:
 
 func test_illustrate_yield():
 	var moving_node = MovingNode.new()
-	add_child(moving_node)
+	add_child_autofree(moving_node)
 	moving_node.set_pos(Vector2(0, 0))
 
 	# While the yield happens, the node should move
@@ -1012,7 +1012,7 @@ class TimedSignaler:
 
 func test_illustrate_yield_to_with_less_time():
 	var t = TimedSignaler.new(5)
-	add_child(t)
+	add_child_autofree(t)
 	t.start()
 	yield(yield_to(t, 'the_signal', 1), YIELD)
 	# since we setup t to emit after 5 seconds, this will fail because we
@@ -1021,7 +1021,7 @@ func test_illustrate_yield_to_with_less_time():
 
 func test_illustrate_yield_to_with_more_time():
 	var t = TimedSignaler.new(1)
-	add_child(t)
+	add_child_autofree(t)
 	t.start()
 	yield(yield_to(t, 'the_signal', 5), YIELD)
 	# since we wait longer than it will take to emit the signal, this assert
@@ -1125,7 +1125,7 @@ func test_replace_node():
 	var DOUBLE_ME_SCENE = 'res://test/resources/doubler_test_objects/double_me_scene.tscn'
 
 	var scene = load(DOUBLE_ME_SCENE).instance()
-	add_child(scene)
+	add_child_autofree(scene)
 	var replace_label = Label.new()
 	replace_node(scene, 'Label', replace_label)
 

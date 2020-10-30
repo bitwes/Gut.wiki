@@ -1,6 +1,6 @@
 ##  <a name="yielding"> Yielding during a test
 
-I'm not going to try and explain yielding here.  It can be a bit confusing and [Godot does a pretty good job of it already](https://docs.godotengine.org/en/latest/getting_started/scripting/gdscript/gdscript_basics.html#coroutines-with-yield).  Gut has support for yielding though, so you can yield at anytime in your test.  
+I'm not going to try and explain yielding here.  It can be a bit confusing and [Godot does a pretty good job of it already](https://docs.godotengine.org/en/latest/getting_started/scripting/gdscript/gdscript_basics.html#coroutines-with-yield).  Gut has support for yielding though, so you can yield at anytime in your test.
 
 When might you want to yield?  Yielding is very handy when you want to wait for a signal to occur instead of running for a finite amount of time.  For example, you could have your test yield until your character gets hit by something (`yield(my_char, 'hit')`).  An added bonus of this approach is that you can watch everything happen.  In your test you create your character, the object to hit it, and then watch the interaction play out.
 
@@ -8,7 +8,7 @@ Here's an example of yielding to a custom signal.
 ``` python
 func test_yield_to_custom_signal():
 	my_object = ObjectToTest.new()
-	add_child(my_object)
+	add_child_autofree(my_object)
 	yield(my_object, 'custom_signal')
 	assert_true(some_condition, 'After signal fired, this should be true')
 ```
@@ -18,7 +18,7 @@ Sometimes you need to wait for a signal to be emitted, but you can never really 
 ``` python
 # wait for my_object to emit the signal 'my_signal'
 # or 5 seconds, whichever comes first.
-yield(yield_to(my_object, 'my_signal', 5), YIELD)  
+yield(yield_to(my_object, 'my_signal', 5), YIELD)
 assert_signal_emitted(my_object, 'my_signal', \
                      'Maybe it did, maybe it didnt, but we still got here.')
 ```
