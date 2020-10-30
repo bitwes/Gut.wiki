@@ -8,9 +8,11 @@ All sample code listed for the methods can be found here in [test_readme_example
 [add_child_autoqfree](#add_child_autoqfree)|
 [autofree](#autofree)|
 [autoqfree](#autoqfree)|
+[compare_deep](#compare_deep) |
+[compare_shallow](#compare_shallow) |
 [double](#double) |
-[get_non_matching_array_indexes](#get_non_matching_array_indexes) |
 [get_call_parameters](#get_call_parameters) |
+[get_non_matching_array_indexes](#get_non_matching_array_indexes) |
 [get_signal_emit_count](#get_signal_emit_count) |
 [get_signal_parameters](#get_signal_parameters) |
 [ignore_method_when_doubling](#ignore_method_when_doubling) |
@@ -25,6 +27,7 @@ All sample code listed for the methods can be found here in [test_readme_example
 [yield_for](#yield_for) |
 [yield_to](#yield_to) |
 
+
 # Gut Utilities
 These methods exist on the GUT instance, and not in `test.gd`.  They must all be prefixed with `gut`.
 
@@ -38,36 +41,30 @@ These methods exist on the GUT instance, and not in `test.gd`.  They must all be
 # Assertions
 |
 [assert_accessors](#assert_accessors) |
-[assert_almost_eq](#assert_almost_eq) |
-[assert_almost_ne](#assert_almost_ne) |
-[assert_between](#assert_between) |
+[assert_almost_eq](#assert_almost_eq) | [assert_almost_ne](#assert_almost_ne) |
+[assert_between](#assert_between) | [assert_not_between](#assert_not_between) |
 [assert_call_count](#assert_call_count) |
-[assert_called](#assert_called) |
+[assert_called](#assert_called) | [assert_not_called](#assert_not_called) |
 [assert_connected](#assert_connected) |
-[assert_does_not_have](#assert_does_not_have) |
-[assert_eq (equal)](#assert_eq) |
+[assert_eq (equal)](#assert_eq) | [assert_ne (not equal)](#assert_ne) |
+[assert_eq_deep](#assert_eq_deep) | [assert_ne_deep](#assert_ne_deep) |
+[assert_eq_shallow](#assert_eq_shallow) | [assert_ne_shallow](#assert_ne_shallow) |
 [assert_exports](#assert_exports) |
 [assert_false](#assert_false) |
 [assert_file_does_not_exist](#assert_file_does_not_exist) |
 [assert_file_empty](#assert_file_empty) |
 [assert_file_exists](#assert_file_exists) |
 [assert_file_not_empty](#assert_file_not_empty) |
-[assert_freed](#assert_freed)|
+[assert_freed](#assert_freed) | [assert_not_freed](#assert_not_freed) |
 [assert_gt (greater than)](#assert_gt) |
 [assert_has_method](#assert_has_method) |
 [assert_has_signal](#assert_has_signal) |
-[assert_has](#assert_has) |
+[assert_has](#assert_has) | [assert_does_not_have](#assert_does_not_have) |
 [assert_is](#assert_is) |
 [assert_lt (less than)](#assert_lt) |
-[assert_ne (not equal)](#assert_ne) |
 [assert_no_new_orpahns](#assert_no_new_orphans)|
-[assert_not_called](#assert_not_called) |
 [assert_not_connected](#assert_not_connected) |
-[assert_not_between](#assert_not_between) |
-[assert_not_freed](#assert_not_freed) |
-[assert_not_null](#assert_not_null) |
-[assert_not_typeof]($assert_not_typeof)|
-[assert_null](#assert_null) |
+[assert_null](#assert_null) | [assert_not_null](#assert_not_null) |
 [assert_signal_emit_count](#assert_signal_emit_count) |
 [assert_signal_emitted_with_parameters](#assert_signal_emitted_with_parameters) |
 [assert_signal_emitted](#assert_signal_emitted) |
@@ -76,9 +73,10 @@ These methods exist on the GUT instance, and not in `test.gd`.  They must all be
 [assert_string_ends_with](#assert_string_ends_with) |
 [assert_string_starts_with](#assert_string_starts_with) |
 [assert_true](#assert_true) |
-[assert_typeof](#assert_typeof) |
+[assert_typeof](#assert_typeof) | [assert_not_typeof]($assert_not_typeof)|
 [fail_test](#fail_test) |
 [pass_test](#pass_test) |
+
 
 #### <a name="pass_test">pass_test(text)
 Useful when you don't have anything meaningful to assert.  This will mark the test as passing if it is not already failing.  Any failing asserts that occur after will cause the test to fail.
@@ -101,7 +99,7 @@ pending('This test is not implemented yet')
 pending()
 ```
 #### <a name="assert_eq"> assert_eq(got, expected, text="")
-assert got == expected and prints optional text
+assert got == expected and prints optional text.  There are some caveats due to how  Godot compares things.  Arrays are compared by value (with some additional caveats) and dictionaries are compared by reference.  See also [assert_eq_deep](#assert_eq_deep) and [Comparing Things](Comparing-Things)
 ``` python
 func test_equals():
 	var one = 1
@@ -112,15 +110,20 @@ func test_equals():
 	assert_eq('racecar', 'racecar') # PASS
 	assert_eq(node2, node1) # PASS
 	assert_eq([1, 2, 3], [1, 2, 3]) # PASS
+	var d1_pass = {'a':1}
+	var d2_pass = d1_pass
+	assert_eq(d1_pass, d2_pass) # PASS
 
 	gut.p('-- failing --')
 	assert_eq(1, 2) # FAIL
 	assert_eq('hello', 'world') # FAIL
 	assert_eq(self, node1) # FAIL
 	assert_eq([1, 'two', 3], [1, 2, 3, 4]) # FAIL
+	assert_eq({'a':1}, {'a':1}) # FAIL
 ```
+
 #### <a name="assert_ne"> assert_ne(got, not_expected, text="")
-asserts got != expected and prints optional text
+asserts got != expected and prints optional text.  Read [Comparing Things](Comparing-Things) for array and dictionary caveats.
 ``` python
 var two = 2
 var node1 = Node.new()
@@ -1139,14 +1142,76 @@ func test_replace_node():
 	  'The variable "label" was set as onready so it will not be updated')
 ```
 
-#### <a name="get_non_matching_array_indexes"> get_non_matching_array_indexes(array_1, array_2)
-This will return all indexes that are not the same in both arrays.  If the size of both arrays are different then any indexes missing in the other array are also included.
+[Comparing Things](Comparing-Things)
+#### <a name="compare_shallow"> compare_shallow(v1, v2, max_differences=30)
+Performs a shallow comparison between two arrays or dictionaries.  A `CompareResult` object is returned.   See [Comparing Things](Comparing-Things) for more information and examples.
 
+#### <a name="compare_deep"> compare_deep(v1, v2, max_differences=30)
+Performs a deep comparison between two arrays or dictionaries.  A `CompareResult` object is returned.   See [Comparing Things](Comparing-Things) for more information and examples.
+
+#### <a name="assert_eq_deep"> assert_eq_deep(v1, v2)
+Performs a deep comparison between two arrays or dictionaries and asserts they are equal.  If they are not equal then a formatted list of differences are displayed.  See [Comparing Things](Comparing-Things) for more information.
 ```python
-func test_get_non_matching_array_indexes():
-	gut.p(get_non_matching_array_indexes([1, 2, 3], [1, 2,3])) # prints []
-	gut.p(get_non_matching_array_indexes([1, 2], [1, 2, 3])) # prints [2]
-	gut.p(get_non_matching_array_indexes([1, 2, 3], [1, 2])) # prints [2]
-	gut.p(get_non_matching_array_indexes([1, 'two', 3], [1, 2, 3])) # prints [1]
-	gut.p(get_non_matching_array_indexes(['1', '2', '3'], [1, 2, 3])) # prints [0, 1, 2]
+func test_assert_eq_deep():
+	var complex_example = [
+		'a', 'b', 'c',
+		[1, 2, 3, 4],
+		{'a':1, 'b':2, 'c':3},
+		[{'a':1}, {'b':2}]
+	]
+
+	# Passing
+	assert_eq_deep([1, 2, {'a':1}], [1, 2, {'a':1}])
+	assert_eq_deep({'a':1, 'b':{'c':1}}, {'b':{'c':1}, 'a':1})
+
+	var shallow_copy  = complex_example.duplicate(false)
+	var deep_copy = complex_example.duplicate(true)
+	assert_eq_deep(complex_example, shallow_copy)
+	assert_eq_deep(complex_example, deep_copy)
+	assert_eq_deep(shallow_copy, deep_copy)
+
+	# Failing
+	assert_eq_shallow([1, 2], [1, 2 ,3]) # missing index
+	assert_eq_shallow({'a':1}, {'a':1, 'b':2}) # missing key
+	assert_eq_deep([1, 2, {'a':1}], [1, 2, {'a':1.0}]) # floats != ints
 ```
+
+#### <a name="assert_ne_deep"> assert_ne_deep(v1, v2)
+Performs a deep comparison of two arrays or dictionaries and asserts they are not equal.  See [Comparing Things](Comparing-Things) for more information.
+
+#### <a name="assert_eq_shallow"> assert_eq_shallow(v1, v2)
+Performs a shallow comparison between two arrays or dictionaries and asserts they are equal.  If they are not equal then a formatted list of differences are displayed.  See [Comparing Things](Comparing-Things) for more information.
+```python
+func test_assert_eq_shallow():
+	var complex_example = [
+		'a', 'b', 'c',
+		[1, 2, 3, 4],
+		{'a':1, 'b':2, 'c':3},
+		[{'a':1}, {'b':2}]
+	]
+
+	# Passing
+	assert_eq_shallow([1, 2, 3], [1, 2, 3])
+	assert_eq_shallow([1, [2, 3], 4], [1, [2, 3], 4])
+	var d1 = {'foo':'bar'}
+	assert_eq_shallow([1, 2, d1], [1, 2, d1])
+	assert_eq_shallow({'a':1}, {'a':1})
+	assert_eq_shallow({'a':[1, 2, 3, d1]}, {'a':[1, 2, 3, d1]})
+
+	var shallow_copy = complex_example.duplicate(false)
+	assert_eq_shallow(complex_example, shallow_copy)
+
+	# Failing
+	assert_eq_shallow([1, 2], [1, 2 ,3]) # missing index
+	assert_eq_shallow({'a':1}, {'a':1, 'b':2}) # missing key
+	assert_eq_shallow([1, 2], [1.0, 2.0]) # floats != ints
+	assert_eq_shallow([1, 2, {'a':1}], [1, 2, {'a':1}]) # compare [2] by ref
+	assert_eq_shallow({'a':1}, {'a':1.0}) # floats != ints
+	assert_eq_shallow({'a':1, 'b':{'c':1}}, {'a':1, 'b':{'c':1}}) # compare 'b' by ref
+
+	var deep_copy = complex_example.duplicate(true)
+	assert_eq_shallow(complex_example, deep_copy)
+```
+
+#### <a name="assert_ne_shallow"> assert_ne_shallow(v1, v2)
+Performs a shallow comparison of two arrays or dictionaries and asserts they are not equal.  See [Comparing Things](Comparing-Things) for more information.

@@ -2,18 +2,18 @@
 Comparing values with GUT's asserts works the way you would expect it to in most cases.  Arrays and dictionaries are a little more complicated.  The following methods can help with this:
 * `compare_shallow`
 * `compare_deep`
-* `assert_eq_shallow`, `assert_ne_shallow`
-* `assert_eq_deep`, `assert_ne_deep`
+* [`assert_eq_shallow`](Asserts-and-Methods#assert_eq_shallow), [`assert_ne_shallow`](Asserts-and-Methods#assert_ne_shallow)
+* [`assert_eq_deep`](Asserts-and-Methods#assert_eq_deep), [`assert_ne_deep`](Asserts-and-Methods#assert_ne_deep)
 
-The asserts listed are convenience wrappers around `compare_shallow` and `compare_deep`.  In most cases this will be all you need.  If you would like to further inspect the differences with code then or adjust the number of differences displayed then use the "compare" methods.  These methods return a `CompareResult` object which is described below.
+The asserts listed are convenience wrappers around `compare_shallow` and `compare_deep`.  In most cases this will be all you need.  If you would like to further inspect the differences with code then or adjust the number of differences displayed then use the "compare" methods.  These methods return a [`CompareResult`](#CompareResult) object which is described below.
 
 ### Shallow
-A shallow compare will look at each element in a dictionary or array and use the default Godot equivalence logic.  Floats and Integers are always not equal.
+A shallow compare will look at each element in a dictionary or array and use the default Godot equivalence logic.  Floats and Integers are never equal.  See [`assert_eq_shallow`](Asserts-and-Methods#assert_eq_shallow) for examples.
 
 ### Deep
-A deep compare will recursively compare all values in the dictionary/array and all sub-dictionaries and sub-arrays.  Floats and Integers are always not equal.
+A deep compare will recursively compare all values in the dictionary/array and all sub-dictionaries and sub-arrays.  Floats and Integers are never equal.  See [`assert_eq_deep`](Asserts-and-Methods#assert_eq_deep) for examples.
 
-# Comparing Arrays
+# <a name=ComparingArrays>Comparing Arrays
 * Godot compares arrays by value with some caveats.
     * Unlike when using `==`, floats never == integers in an array.
     * Dictionaries are compared by reference.  Two different dictionaries with the same values are not equal.
@@ -30,13 +30,13 @@ A deep compare will recursively compare all values in the dictionary/array and a
 * `assert_has` and `assert_does_not_have` use Godot's default behavior.
 
 ### Shallow
-A shallow compare of arrays acts the same as `assert_eq`/`assert_ne`.  Any dictionaries in the array or sub-arrays will be compared by reference.  Floats and Integers are always not equal.
+A shallow compare of arrays acts the same as `assert_eq`/`assert_ne`.  Any dictionaries in the array or sub-arrays will be compared by reference.  Floats and Integers are never equal.
 
 ### Deep
-A deep compare of arrays will compare all indexes and the values in all sub-arrays/sub-dictionaries found.  Floats and Integers are always not equal.
+A deep compare of arrays will compare all indexes and the values in all sub-arrays/sub-dictionaries found.  Floats and Integers are never equal.
 
 
-# Comparing Dictionaries
+# <a name=ComparingDictionaries>Comparing Dictionaries
 * Godot compares dictionaries by reference.
 * Dictionary keys are ordered (which is unusual).
 * The dictionary `hash` fuction requires dictionary keys be in the same order to generate the same hash so comparing dictionaries by value cannot be done reliably without additional coding.
@@ -49,12 +49,12 @@ A deep compare of arrays will compare all indexes and the values in all sub-arra
 * `assert_has` and `assert_does_not_have` use Godot's default behavior.
 
 ### Shallow
-A shallow compare of dictionaries will compare all values found in the dictionary.  Sub-dictionaries are compared by value.  Sub-arrays are compared with `==`.  Floats and Integers are always not equal.
+A shallow compare of dictionaries will compare all values found in the dictionary.  Sub-dictionaries are compared by value.  Sub-arrays are compared with `==`.  Floats and Integers are never equal.
 
 ### Deep
-A  deep compare of dictionaries will compare all keys and the values  in all sub-arrays/sub-dictionaries found.  Floats and Integers are always not equal.
+A  deep compare of dictionaries will compare all keys and the values  in all sub-arrays/sub-dictionaries found.  Floats and Integers are never equal.
 
-# CompareResult
+# <a name=CompareResult> CompareResult
 A CompareResult object is returned from `compare_shallow` and `compare_deep`.  You can use this object to further inspect the differences or adjust the output.
 
 ### Properties
