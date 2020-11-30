@@ -68,7 +68,6 @@ These methods exist on the GUT instance, and not in `test.gd`.  They must all be
 [assert_not_connected](#assert_not_connected) |
 [assert_null](#assert_null) | [assert_not_null](#assert_not_null) |
 [assert_property](#assert_property) |
-[assert_setget_called](#assert_setget_called) |
 [assert_setget](#assert_setget) |
 [assert_signal_emit_count](#assert_signal_emit_count) |
 [assert_signal_emitted_with_parameters](#assert_signal_emitted_with_parameters) |
@@ -1362,7 +1361,7 @@ assert_setget_called(double(Health), 'current_hp', 'set_current_hp') # FAIL => t
 Please note the last example. So far an already doubled type cannot be doubled again. Since the class under test will be doubled within the assert procession it is important to only feed in types that can be doubled. For more information about doubling its restrictions see the wiki page about [Doubles](https://github.com/bitwes/Gut/wiki/Doubles).
 
 
-#### <a name="assert_setget"> assert_is_property(obj, name_property, has_setter=false, has_getter=false)
+#### <a name="assert_setget"> assert_property(obj, name_property, has_setter=false, has_getter=false)
 This method checks if the named setter and getter functions are called when the given property is accessed.
 
 In GDScript this is realized by using the `setget` keyword. The keyword requires you to specify a setter or getter function, you can also specify both:
