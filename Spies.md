@@ -17,7 +17,7 @@ The `parameters` parameter is an array of values that you expect to have been pa
 
 __Methods that are inherited from built-in parent classes are not yet recorded.  For example, you cannot make "called" assertions on methods like `set_position` unless your sub-class specifically implements it.  But since those methods retain their built-in functionality, you can just make normal assertions on them.__
 
-``` python
+``` gdscript
 # Given the following class located at 'res://test/doubler_test_objects/double_extends_node2d.gd'
 # --------------------
 	extends Node2D
@@ -75,7 +75,7 @@ The `parameters` parameter is an array of values that you expect to have been pa
 __Methods that are inherited from built-in parent classes are not yet recorded.  For example, you cannot make "call" assertions on methods like `set_position` unless your sub-class specifically implements it (you can, they will just always return 0).  Since those methods retain their built-in functionality, you can just make normal assertions on them.__
 
 
-``` python
+``` gdscript
 # Given the following class located at 'res://test/doubler_test_objects/double_extends_node2d.gd'
 # --------------------
 	extends Node2D

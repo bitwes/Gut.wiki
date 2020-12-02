@@ -13,7 +13,7 @@ A shallow compare will look at each element in a dictionary or array and use the
 ### Deep
 A deep compare will recursively compare all values in the dictionary/array and all sub-dictionaries and sub-arrays.  Floats and Integers are never equal.  See [`assert_eq_deep`](Asserts-and-Methods#assert_eq_deep) for examples.
 
-# <a name=ComparingArrays>Comparing Arrays
+# <a name=ComparingArrays>Comparing Arrays</a>
 * Godot compares arrays by value with some caveats.
     * Unlike when using `==`, floats never == integers in an array.
     * Dictionaries are compared by reference.  Two different dictionaries with the same values are not equal.
@@ -36,7 +36,7 @@ A shallow compare of arrays acts the same as `assert_eq`/`assert_ne`.  Any dicti
 A deep compare of arrays will compare all indexes and the values in all sub-arrays/sub-dictionaries found.  Floats and Integers are never equal.
 
 
-# <a name=ComparingDictionaries>Comparing Dictionaries
+# <a name=ComparingDictionaries>Comparing Dictionaries</a>
 * Godot compares dictionaries by reference.
 * Dictionary keys are ordered (which is unusual).
 * The dictionary `hash` fuction requires dictionary keys be in the same order to generate the same hash so comparing dictionaries by value cannot be done reliably without additional coding.
@@ -54,7 +54,7 @@ A shallow compare of dictionaries will compare all values found in the dictionar
 ### Deep
 A  deep compare of dictionaries will compare all keys and the values  in all sub-arrays/sub-dictionaries found.  Floats and Integers are never equal.
 
-# <a name=CompareResult> CompareResult
+# <a name=CompareResult> CompareResult</a>
 A CompareResult object is returned from `compare_shallow` and `compare_deep`.  You can use this object to further inspect the differences or adjust the output.
 
 ### Properties
@@ -69,7 +69,7 @@ A CompareResult object is returned from `compare_shallow` and `compare_deep`.  Y
 ## Examples
 
 ### Deep array compare:
-```python
+```gdscript
 var a1 = [
     [1, 2, 3, 4],
     [[4, 5, 6], ['same'], [7, 8, 9]]
@@ -112,7 +112,7 @@ Traversing differences:
 ```
 
 ### Deep Dictionary Compare
-``` python
+``` gdscript
 var v1 = {'a':{'b':{'c':{'d':1}}}}
 var v2 = {'a':{'b':{'c':{'d':2}}}}
 var result = compare_deep(v1, v2)
@@ -140,7 +140,7 @@ Traversing differences:
     }
 ```
 ### Mix Bag of Differences
-```python
+```gdscript
 var a1 = [
     'a', 'b', 'c',
     [1, 2, 3, 4],

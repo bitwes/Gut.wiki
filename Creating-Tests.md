@@ -4,7 +4,7 @@
 # Sample for Setup
 Here's a sample test script.  Copy the contents into the file `res://test/unit/test_example.gd` then run your scene.  If everything is setup correctly then you'll see some passing and failing tests.  If you don't have "Run on Load" checked in the editor, you'll have to hit the ">" button on the dialog window.
 
-``` python
+``` gdscript
 extends "res://addons/gut/test.gd"
 func before_each():
 	gut.p("ran setup", 2)

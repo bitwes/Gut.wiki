@@ -28,7 +28,7 @@ Setup and teardown methods:
 * `after_all`
 
 Any method that starts with "test" will be run as a test.
-``` python
+``` gdscript
 extends "res://addons/gut/test.gd"
 
 func before_all():
@@ -51,7 +51,7 @@ func test_assert_eq_number_equal():
 ```
 
 You can use inner classes to group tests together.  The class name must start with "Test" and it also must extend `test.gd`.
-``` python
+``` gdscript
 extends "res://addons/gut/test.gd"
 
 class TestSomeAspects:
@@ -75,7 +75,7 @@ More Information:  [Doubles](Doubles), [Spies](Spies), [Stubs](Stubbing)
 
 You can make a double of just about anything.  `double` returns a loaded class, not an instance.  Doubles extend the object to be doubled and have empty implmenetations for all methods defined in the script or parent scripts, but not parent GDScript methods that are not overloaded.
 
-```python
+```gdscript
 var Foo = load('res://foo.gd')
 var MyScene = load('res://my_scene.tscn')
 
@@ -87,7 +87,7 @@ var double_other2 = DoubleOther.new()
 ```
 
 You can stub your double to do different things.  Any unstubbed method that is called will generate a warning.
-```python
+```gdscript
 var double_foo = double('res://foo.gd').new()
 stub(double_foo, 'bar').to_return(42)
 stub(double_foo, 'something').to_call_super() # do what method would normally do
@@ -96,7 +96,7 @@ stub(double_foo, 'method').to_do_nothing()
 ```
 
 You can spy on your doubles with various asserts and helpers.
-```python
+```gdscript
 var double_foo = double('res://foo.gd').new()
 # do some actions
 assert_called(double_foo, 'bar')
@@ -115,7 +115,7 @@ var called_with_4 = get_call_parameters(double_foo, 'call_me', 4))
 [More Information](Partial-Doubles)
 
 Partial doubles have all the same properties of a double except they retain the source functionality by default.  You can stub and spy on them just like a double, but anything not stubbed will behave as if it wasn't a double.
-```python
+```gdscript
 var double_bar = parital_double('res://bar.tscn').instance()
 # the foo method will do nothing always now
 stub(double_bar, 'foo').to_do_nothing()
@@ -135,7 +135,7 @@ You can create tests that will be run multiple times and be passed multiple valu
 * The value passed to use_parameters must be an array.
 	* Each element in the array will result in one execution of the test with that element passed in.
 
-```python
+```gdscript
 var test_params = [[1, 2, 3], [4, 5, 6]]
 func test_with_parameters(p=use_parameters(test_params)):
 	assert_eq(p[0], p[2] - p[1])
@@ -152,11 +152,11 @@ There are helpers to make your parameters more readable.
 [More Information](Yielding)
 
 You can use `yield` in your tests if you need to.  If you want to wait for a cetain amount of time you can use `yield_for`.
-```python
+```gdscript
 yield(yield_for(10), YIELD)
 ```
 You can yield to a signal or an amount of time, whichever comes first with `yield_to`.  This ensures that your tests do not hang when a signal is not emitted.
-```python
+```gdscript
 var my_obj = load('res://my_obj.gd').new()
 yield(yield_to(my_obj, 'some_signal', 3), YIELD)
 ```
@@ -166,13 +166,13 @@ All of the magic of `yield_to`, `yield_for` and the `YIELD` constant is covered 
 [More Information](Memory-Management)
 
 Call `autofree` or `autoqfree` on anything you want to be automatically freed up after your test.  These return whatever you pass it so you can save a line of code!
-```python
+```gdscript
 var my_node = autofree(Node.new())
 ```
 `autofree` calls `free` on the object and `autoqfree` calls `queue_free`.
 
 If you plan to add your object to the tree you can use the `add_child_autofree` and `add_child_autoqfree` methods to add them as a child of the test script and free them at the end of the test.
-``` python
+``` gdscript
 var my_node = add_child_autofree(Node2D.new())
 ```
 
@@ -181,7 +181,7 @@ Orphan counts are displayed after each test/script that generates orphans and at
 All objects created with `double` or `partial_double` are freed automatically.
 
 You can assert you didn't make any new orphans with `assert_no_new_orphans`.  `assert_no_new_orphans` doesn't know about objects passed to `autofree` so they will be counted if they are not in the tree.
-```python
+```gdscript
 func test_freeing():
 	var node = Node.new()
 	assert_no_new_orphans('this one fails')

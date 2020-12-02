@@ -26,7 +26,7 @@ stub('res://script.gd', 'method').to_return(-5).when_passed('minus', 'five')
 Here is a simple example
 
 Given the `double_this` class:
-``` python
+``` gdscript
 # res://scripts/double_this.gd
 extends Node2D
 
@@ -43,7 +43,7 @@ class InnerClass:
   var another_foo = 100
 ```
 Then, from inside your test script you can do the following to alter the `return_seven` method to return `500`
-```python
+```gdscript
 func test_something():
   var inst = double('res://scripts/double_this.gd').new()
   stub('res://scripts/double_this.gd', 'return_seven').to_return(500)
@@ -52,7 +52,7 @@ func test_something():
 The `stub` method is pretty smart about what you pass it.  You can pass it a path, an Object or an instance.  If you pass an instance, it __must__ be an instance of a double.
 
 When passed an Object or a path, it will stub the value for __all__ instances that do not have explicitly defined stubs.  When you pass it an instance of a doubled class, then the stubbed return will only be set for that instance.
-```python
+```gdscript
 var DoubleThis = load('res://scripts/double_this.gd')
 var Doubled = double('res://scripts/double_this.gd')
 
@@ -68,7 +68,7 @@ stub(doubled_inst, 'return_seven').to_return('words')
 
 # Stubbing based off of parameter values
 You can stub a method to return a specific value based on what was passed in.
-```python
+```gdscript
 const DOUBLE_THIS_PATH = 'res://scripts/double_this.gd'
 var Doubled = double(DOUBLE_THI_PATH)
 stub(DOUBLE_THIS_PATH, 'return_hello').to_return('world').when_passed(7)
@@ -82,14 +82,14 @@ In order for a scene to be doubled, the scene's script must be able to be instan
 
 ## Example
 Given the script `res://the_script.gd`:
-```python
+```gdscript
 func return_hello():
   return 'hello'
 ```
 And given a scene with the path `res://double_this_scene.tscn` which has its script set to `res://the_script.gd`.
 
 The following asserts will pass
-``` python
+``` gdscript
 func test_illustrate_stubbing_scenes():
   const SCENE_PATH = 'res://double_this_scene.tscn'
   const SCRIPT_PATH = 'res://the_script.gd'

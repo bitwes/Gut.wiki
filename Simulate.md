@@ -6,7 +6,7 @@ The simulate method will call the `_process` and `_physics_process` on a tree of
 `simulate` will only cause code directly related to the `_process` and `_physics_process` methods to run.  Signals will be sent, methods will be called but timers, for example, will not fire since the main loop of the game is not actually running.  Creating a test that `yield`s is a better solution for testing such things.
 
 Example
-``` python
+``` gdscript
 
 # --------------------------------
 # res://scripts/my_object.gd

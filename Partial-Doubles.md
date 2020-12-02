@@ -11,7 +11,7 @@ __NOTE__ As of 7.0.0, in an attempt to help tests create less orphans, all Doubl
 ## Script Example
 
 Given
-```python
+```gdscript
 # res://script.gd
 extends Node2D
 
@@ -25,7 +25,7 @@ func get_value():
 ```
 
 Then
-```python
+```gdscript
 func test_things():
   var partial = partial_double('res://script.gd').new()
   stub(partial, 'set_value').to_do_nothing()
@@ -43,7 +43,7 @@ func test_things():
 
 ## Packed Scene Example
 Given you have a scene `res://scene.tscn` that has the following script:
-```python
+```gdscript
 # res://script.gd
 extends Node2D
 
@@ -56,7 +56,7 @@ func get_value():
   return _value
 ```
 Then
-```python
+```gdscript
 var partial = partial_double('res://scene.tscn').instance()
 # or
 var Scene = load('res://scene.tscn')
@@ -64,7 +64,7 @@ var partial = partial_double(Scene).instance()
 ```
 
 ## Inner Class Example
-```python
+```gdscript
 # res://script.gd
 extends Node2D
 
@@ -78,7 +78,7 @@ class InnerClass:
     return _value
 ```
 Then
-```python
+```gdscript
 var partial = partial_double('res://script.gd', 'InnerClass').new()
 # or
 var Script = load('res://script.gd')

@@ -77,7 +77,7 @@ GUT provides the `assert_no_new_orphans` method that will assert that the test h
 
 A standard memory leak test will create an object, free it, and then verify that you have not created any new orphans.  Based on some bad practices I've done myself I would advise creating tests with and without using `add_child`.
 
-```python
+```gdscript
 # res://test/unit/test_foo.gd
 extends 'res://addons/gut/test.gd'
 ...
@@ -98,7 +98,7 @@ class TestLeaks:
         assert_no_new_orphans()
 ```
 If you must use `queue_free` instead of `free` in your test then you will have to pause before asserting that no orphans have been created.  You can do this with `yield`
-``` python
+``` gdscript
 func test_no_orphans_queue_free();
   var node = Node.new()
   node.queue_free()

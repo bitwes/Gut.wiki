@@ -5,7 +5,7 @@ I'm not going to try and explain yielding here.  It can be a bit confusing and [
 When might you want to yield?  Yielding is very handy when you want to wait for a signal to occur instead of running for a finite amount of time.  For example, you could have your test yield until your character gets hit by something (`yield(my_char, 'hit')`).  An added bonus of this approach is that you can watch everything happen.  In your test you create your character, the object to hit it, and then watch the interaction play out.
 
 Here's an example of yielding to a custom signal.
-``` python
+``` gdscript
 func test_yield_to_custom_signal():
 	my_object = ObjectToTest.new()
 	add_child_autofree(my_object)
@@ -15,7 +15,7 @@ func test_yield_to_custom_signal():
 ### yield_to
 Sometimes you need to wait for a signal to be emitted, but you can never really be sure it will, we are making tests after all.  You could `yield` to that signal in your test and hope it gets emitted.  If it doesn't though, your test will just hang forever.  The `yield_to` method addresses this by allowing you to `yield` to a signal or a maximum amount of time, whichever occurs first.  You must make sure the 2nd parameter to `yield` is the `YIELD` constant.  This constant is available to all test scripts.  As an extra bonus, Gut will watch the signals on the object you passed in, so you can save yourself a call to `watch_signals` if you want, but you don't have to.  How all this magic works is covered a couple of sections down.
 
-``` python
+``` gdscript
 # wait for my_object to emit the signal 'my_signal'
 # or 5 seconds, whichever comes first.
 yield(yield_to(my_object, 'my_signal', 5), YIELD)
@@ -27,7 +27,7 @@ assert_signal_emitted(my_object, 'my_signal', \
 Another use case I have come across is when creating integration tests and you want to verify that a complex interaction ends with an expected result.  In this case you might have an idea of how long the interaction will take to play out but you don't have a signal that you can attach to.  Instead you want to pause your test execution until that time has elapsed.  For this, Gut has the `yield_for` method.  For example `yield(yield_for(5), YIELD)` will pause your test execution for 5 seconds while the rest of your code executes as expected.  You must make sure the 2nd parameter to `yield` is the `YIELD` constant.  This constant is available to all test scripts.  How all this magic works is covered a couple of sections down.
 
 Here's an example of yielding for 5 seconds.
-``` python
+``` gdscript
 func test_wait_for_a_bit():
 	my_object = ObjectToTest.new()
 	my_object.do_something()

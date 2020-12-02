@@ -9,7 +9,7 @@ There are some scenarios where it is desireable to run a test numerous times wit
 * If `use_parameters` is not called then GUT will only run the test once and will generate an error.
 
 ## Example
-```python
+```gdscript
 extends 'res://addons/gut/test.gd'
 
 var foo_params = [[1, 2, 3], ['a', 'b', 'c']]

@@ -15,7 +15,7 @@ The `_init` method will always be called on the double when it is instantiated. 
 
 ### Doubling a Script
 To double a script just give it a path or an already loaded script.
-``` python
+``` gdscript
 const MY_SCRIPT_PATH = 'res://my_script.gd'
 var MyScript = load(MY_SCRIPT_PATH)
 
@@ -32,7 +32,7 @@ var doubled_script = double(MyScript).new()
 ### Doubling an Inner Class
 When doubling an Inner Class you have to specify the path/script-object where the Inner Class is and then pass a `/` delimited list of Inner Classes that represents the hierarchy of the Inner Classes.
 
-``` python
+``` gdscript
 # -----------------------------------------------
 # Given this as res://sripts/my_inners.gd
 # -----------------------------------------------
@@ -66,7 +66,7 @@ When doubling Inners and passing a loaded class, you have to pass the class that
 ### Doubling a Scene
 A doubled version of your scene is created along with a double of its script.  The doubled scene is altered to load the doubled script instead of the original.  A reference to the newly doubled scene is returned.  You can call `instance` on the returned reference.
 
-``` python
+``` gdscript
 const MY_SCENE_PATH = 'res://my_scene.tscn'
 var MyScene = load(MY_SCENE_PATH)
 
@@ -98,7 +98,7 @@ There's more info and examples on this method on the [[Methods|Asserts-and-Metho
 You can `double` built-in objects that are not inherited by a script such as a `Node2D` or a `Raycast2D`.  These doubles are always created using the Doubling Strategy (see below) of "FULL" since there are not any overloaded methods.
 
 For example you can `double` or `partial_double` like this:
-``` python
+``` gdscript
 var doubled_node2d = double(Node2D).new()
 stub(doubled_node2d, 'get_position').to_return(-1)
 
@@ -120,7 +120,7 @@ Only methods that have been defined in the script you pass in OR methods that ha
 This is in the process of being changed but it is not fully implemented yet.  See the section on Double Strategies.
 
 For example, given the following script at location `res://example.gd`
-``` python
+``` gdscript
 extends Node2D
 
 var _value = 1
