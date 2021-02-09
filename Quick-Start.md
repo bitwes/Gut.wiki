@@ -116,7 +116,7 @@ var called_with_4 = get_call_parameters(double_foo, 'call_me', 4))
 
 Partial doubles have all the same properties of a double except they retain the source functionality by default.  You can stub and spy on them just like a double, but anything not stubbed will behave as if it wasn't a double.
 ```gdscript
-var double_bar = parital_double('res://bar.tscn').instance()
+var double_bar = partial_double('res://bar.tscn').instance()
 # the foo method will do nothing always now
 stub(double_bar, 'foo').to_do_nothing()
 # the something method will return 27 when passed 32, 
