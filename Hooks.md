@@ -3,7 +3,7 @@ Pre-run and post-run hooks allow you to take any initialization steps or verify 
 
 Hook scripts can be set through the editor, through a command line option or in the `.gutconfig.json` file.
 
-All Hook scripts must inherit from [`res://addons/gut/hook_scirpt.gd`](https://github.com/bitwes/Gut/blob/master/addons/gut/hook_script.gd).  If the pre-run or post-run scripts specified do not exist or do not extend `res://addons/gut/hook_scirpt.gd` then the run will be aborted before any tests are run.
+All Hook scripts must inherit from [`res://addons/gut/hook_script.gd`](https://github.com/bitwes/Gut/blob/master/addons/gut/hook_script.gd).  If the pre-run or post-run scripts specified do not exist or do not extend `res://addons/gut/hook_script.gd` then the run will be aborted before any tests are run.
 
 All Hook scripts have access to the GUT instance that is running the tests via the `gut` property defined in `hook_script.gd`.  This is set after initializing the script.
 
