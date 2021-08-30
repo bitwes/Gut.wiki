@@ -31,6 +31,7 @@ The following features are available to scripts that inherit from `res://addons/
 * `gut` - the GUT instance running tests.
 * `abort()` - abort the test run.
 * `set_exit_code(code)` - Set the code to be returned when the command line finishes.
+* The `JunitXmlExport` class can be used to create an export object to export results.  See [Export-Test-Results](Export-Test-Results)
 
 ### Access GUT instance
 Each Hook script can access the GUT instance via the `gut` variable.  Useful for getting to summary info or manipulating the GUT instance for reasons I can't think of (which is probably a bad idea but who am I to judge).

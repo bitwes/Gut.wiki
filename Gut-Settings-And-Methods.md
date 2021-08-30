@@ -1,5 +1,5 @@
 # <a name="gut_settings"> Gut Settings
-The following settings are accessible in the Editor under "Script Variables"
+The following settings are accessible in the Inspector.
 
 | Setting | Description|
 | --- | --- |
@@ -19,10 +19,10 @@ The following settings are accessible in the Editor under "Script Variables"
 |Include Subdirectories|Include subdirectories when looking for tests.  This applies to the 6 "Directory" settings.|
 |Directory(1-6)|The path to the directories where your test scripts are located.  If you need more than six directories you can use the `add_directory` method to add more.|
 |Color Output| Unix style escape codes can be used for some color formatting of the ouput to the console.  This doesn't work with the Godot console so it is disabled by default in the editor but is enabled by default when using the command line tool.|
-|Pre-run script| asdf|
-|Post-run script| adsf|
-
-
+|Pre-run script| Path to a script that will run before all tests are ran.  See [Hooks](Hooks)|
+|Post-run script| Path to a script that will run after all tests are ran.  See [Hooks](Hooks)|
+|Junit Xml File | Gut will export test results in the JUnit XML format to this file when set.|
+|Junit Xml Timestamp| If checked, Gut will insert an epoch timestamp into the "Junit Xml File" filename.|
 
 
 ## <a name="gut_methods"> Methods for Configuring the Execution of Tests

@@ -21,19 +21,20 @@ _Output from the command line help (-gh)_
 ```
 ---  Gut  ---
 ---------------------------------------------------------
-This is the command line interface for the unit testing tool Gut.  With this 
-interface you can run one or more test scripts from the command line.  In order 
-for the Gut options to not clash with any other godot options, each option 
-starts with a "g".  Also, any option that requires a value will take the form 
-of "-g<name>=<value>".  There cannot be any spaces between the option, the "=", 
+This is the command line interface for the unit testing tool Gut.  With this
+interface you can run one or more test scripts from the command line.  In order
+for the Gut options to not clash with any other godot options, each option
+starts with a "g".  Also, any option that requires a value will take the form
+of "-g<name>=<value>".  There cannot be any spaces between the option, the "=",
 or inside a specified value or godot will think you are trying to run a scene.
 
 Options
 -------
   -gtest                    Comma delimited list of full paths to test scripts to run.
   -gdir                     Comma delimited list of directories to add tests from.
-  -gprefix                  Prefix used to find tests when specifying -gdir.  Default "test_"
-  -gsuffix                  Suffix used to find tests when specifying -gdir.  Default ".gd"
+  -gprefix                  Prefix used to find tests when specifying -gdir.  Default "test_".
+  -gsuffix                  Suffix used to find tests when specifying -gdir.  Default ".gd".
+  -ghide_orphans            Display orphan counts for tests and scripts.  Default "False".
   -gmaximize                Maximizes test runner window to fit the viewport.
   -gexit                    Exit after running tests.  If not specified you have to manually close the window.
   -gexit_on_success         Only exit if all tests pass.
@@ -52,6 +53,12 @@ Options
   -gpre_run_script          pre-run hook script path
   -gpost_run_script         post-run hook script path
   -gprint_gutconfig_sample  Print out json that can be used to make a gutconfig file then quit.
+  -gfont_name               Valid values are:  [AnonymousPro, CourierPro, LobsterTwo, Default].  Default "CourierPrime"
+  -gfont_size               Font size, default "16"
+  -gbackground_color        Background color as an html color, default "ff262626"
+  -gfont_color              Font color as an html color, default "ffcccccc"
+  -gjunit_xml_file          Export results of run to this file in the Junit XML format.
+  -gjunit_xml_timestamp     Include a timestamp in the -gjunit_xml_file, default False
 ---------------------------------------------------------
 ```
 
@@ -85,7 +92,7 @@ Here is a sample file.  You can print out the text for a gutconfig file using th
   "should_maximize":true,
   "suffix":".gd",
   "tests":[],
-  "unit_test_name":""
+  "unit_test_name":"",
 }
 ```
 ### Alias
