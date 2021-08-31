@@ -25,6 +25,7 @@ All sample code listed for the methods can be found here in [test_readme_example
 [stub](#stub) |
 [watch_signals](#watch_signals) |
 [yield_for](#yield_for) |
+[yield_frames](#yield_frames) |
 [yield_to](#yield_to) |
 
 
@@ -998,6 +999,10 @@ func test_illustrate_yield():
 	assert_gt(moving_node.get_pos().x, 0)
 	assert_between(moving_node.get_pos().x, 3.9, 4, 'it should move almost 4 whatevers at speed 2')
 ```
+
+#### <a name="yield_frames"> yield_for(num_frames) </a>
+This works similar to `yield_for` except that it will wait for a number of frames to elapse instead of a set amount of time.  The frames are counted down by Gut's `_process` method.  When the count reaches 0 the `YIELD` signal is emitted.
+
 
 #### <a name="yield_to"> yield_to(object, signal_name, max_time) </a>
 `yield_to` allows you to yield to a signal just like `yield` but for a maximum amount of time.  This keeps tests moving along when signals are not emitted.
