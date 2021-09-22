@@ -94,8 +94,16 @@ These ignored methods are cleared after each test is ran to avoid any unexpected
 
 There's more info and examples on this method on the [[Methods|Asserts-and-Methods]] page.
 
+### Methods with varargs and NativeScript parameter mismatches
+Some methods provided by Godot can contain and endless list of paramters (varargs).  Trying to call one of these methods on a double can result in runtime errors due to a paramter mismatch.  You can use `double_parameter_override` to change the signature of a method.  More details about this method and overrides can be found in [Asserts-and-Methods](Asserts-and-Methods).
+
+Sometimes NativeScript parameters aren't found in doubles (maybe always).  This helps there too.
+
+For even more reading see issues #252 and #246.
+
+
 ### Doubling Built-Ins
-You can `double` built-in objects that are not inherited by a script such as a `Node2D` or a `Raycast2D`.  These doubles are always created using the Doubling Strategy (see below) of "FULL" since there are not any overloaded methods.
+You can `double` built-in objects that are not inherited by a script such as a `Node2D` or a `Raycast2D`.  These doubles are always created using the Doubling Strategy of "FULL" (see below) since there are not any overloaded methods.
 
 For example you can `double` or `partial_double` like this:
 ``` gdscript
