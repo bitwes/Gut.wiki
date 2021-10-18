@@ -11,6 +11,7 @@ All sample code listed for the methods can be found here in [test_readme_example
 [compare_deep](#compare_deep) |
 [compare_shallow](#compare_shallow) |
 [double](#double) |
+[get_call_count](#get_call_count) |
 [get_call_parameters](#get_call_parameters) |
 [get_non_matching_array_indexes](#get_non_matching_array_indexes) |
 [get_signal_emit_count](#get_signal_emit_count) |
@@ -888,6 +889,26 @@ func test_get_call_parameters():
 	print(get_call_parameters(doubled, 'has_two_params_one_default', 0))
 
 ```
+
+#### <a name="get_call_count">get_call_count(obj, method_name, parameters=null) </a>
+Get the number of times a method was called on a double.  Include the optional parameters array to only get the count for calls with matching parameters.  This is essentailly `assert_call_count` without the assert, in case you need to do something else with the count.
+```
+	func test_called_10_times():
+		var doubled = partial_double(DOUBLE_ME_PATH).new()
+		for i in range(10):
+			doubled.set_value(5)
+		var count = get_call_count(doubled, 'set_value') # 10
+
+	func test_it_works_with_parameters():
+		var doubled = double(DOUBLE_ME_PATH).new()
+		for i in range(3):
+			doubled.set_value(3)
+
+		for i in range(5):
+			doubled.set_value(5)
+		var count = get_call_count(doubled, 'set_value', [3]) # 3
+```
+
 #### <a name="assert_has_method">assert_has_method(obj, method) </a>
 Asserts that the passed in object has a method named `method`.
 ```gdscript
