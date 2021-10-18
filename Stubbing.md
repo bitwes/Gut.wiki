@@ -1,3 +1,13 @@
+##### Table of Contents
+* The Fine Print
+* Syntax
+* Stubbing based off of parameter values
+* Stubbing Packed Scenes
+* Stubbing Method Paramter Defaults
+* Stubbing Method Paramter Count
+---
+
+
 The `stub` function allows you to set return values for methods for a doubled script or instance.  You can stub any doubled class to return values.  Stubs can be layered to address general and specific situations.
 
 # The fine print
@@ -20,6 +30,11 @@ You can optionally chain in the `when_passed` clause as well.
 ```
 stub('res://script.gd', 'method').to_return(-5).when_passed('minus', 'five')
 ```
+
+You can also alter a method's signature with
+* `.param_defaults([])`
+* `.param_count(x)`
+See below for more information about setting parameter default values and changing parameter counts.
 
 ## Example
 
@@ -103,3 +118,82 @@ func test_illustrate_stubbing_scenes():
   assert_eq(scene.return_hello(), 'world')
   assert_eq(script.return_hello(), 'goodbye')
 ```
+
+# Stubbing Method Paramter Defaults
+Godot only provides information about default values for built in methods so Gut doesn't know what any default values are for methods you have created.  Since it can't know, Gut defaults all paramters to `null`.  This can cause issues in specific cases (probably all invovling calling super).  You can use `.param_defaults` to specify default values to be used.
+
+Here's an example where things go wrong
+```
+# res://foo.gd
+var _sum  = 0
+func increment(inc_by=1):
+  _sum += inc_by
+
+func go_up_one():
+  increment()
+
+func get_sum():
+  return _sum
+```
+
+The following test will cause a `Invalid operands 'int' and 'Nil'` error.  This is because increment's `inc_by` parameter is defaulted to `null` in the double.
+```
+var Foo = load('res://foo.gd')
+test_go_up_one_increments_sum_by_1():
+  var dbl_foo = double(Foo).new()
+  stub(dbl_foo, 'go_up_one').to_call_super()
+
+  dbl_foo.go_up_one()
+  assert_called(dbl_foo, 'increment', [1])
+```
+
+The fix is to add a `param_defaults` stub
+```
+stub(dbl_foo, 'increment').param_defaults([1])
+```
+
+# Stubbing Method Paramter Count
+<u>__Changing the number of paramters must be done before `double` is called__</u>
+
+Some built-in methods  have `vararg` parameters.  This makes the paramter list dynamic.  Godot does not provide this information.  This can cause errors due to a signature mismatch.  Your code might be calling a method using 10 parameter values but Gut only sees two.
+
+Let's take `Node.rpc_id` for example.  It has two normal paramters and then a vararg of strings as the last paramter.
+```
+Variant rpc_id(peer_id: int, method: String, ...) vararg
+```
+If this method gets called in a parital double with more than 2 paramters Godot will will throw _Invalid call to function 'rpc_id' in base 'Control ()'. Expected 2 arguments._
+
+You can use `.param_count(x)` to tell Gut to give the method any number of extra paramters.  You cannot make the method have less parameters.  You must do this before you call `double`.
+``` gdscript
+func test_issue_246_rpc_id_varargs():
+  # must happen before double is called
+  stub(Node, 'rpc_id').to_do_nothing().param_count(5)
+
+  var inst = double(Node).new()
+  add_child_autofree(inst)
+  inst.rpc_id(1, 'foo', '3', '4', '5')
+  assert_called(inst, 'rpc_id', [1, 'foo', '3', '4', '5'])
+```
+
+You can also use `.param_defaults` to specify extra paramters if you supply more defaults than the method has parameters.
+
+``` gdscript
+func test_issue_246_rpc_id_varargs_with_defaults():
+  # must happen before double is called
+  stub(Node, 'rpc_id').to_do_nothing().param_defaults([null, null, 'a', 'b', 'c'])
+
+  var inst = double(Node).new()
+  add_child_autofree(inst)
+  inst.rpc_id(1, 'foo', 'z')
+  assert_called(inst, 'rpc_id', [1, 'foo', 'z', 'b', 'c'])
+```
+You cannot make a method have less paramters, only more.
+
+
+
+
+
+
+
+
+

@@ -95,7 +95,7 @@ These ignored methods are cleared after each test is ran to avoid any unexpected
 There's more info and examples on this method on the [[Methods|Asserts-and-Methods]] page.
 
 ### Methods with varargs and NativeScript parameter mismatches
-Some methods provided by Godot can contain and endless list of paramters (varargs).  Trying to call one of these methods on a double can result in runtime errors due to a paramter mismatch.  You can use `double_parameter_override` to change the signature of a method.  More details about this method and overrides can be found in [Asserts-and-Methods](Asserts-and-Methods).
+Some methods provided by Godot can contain and endless list of paramters (varargs).  Trying to call one of these methods on a double can result in runtime errors due to a paramter mismatch.  See the sections in [Stubbing](Stubbing) that address paramters.
 
 Sometimes NativeScript parameters aren't found in doubles (maybe always).  This helps there too.
 

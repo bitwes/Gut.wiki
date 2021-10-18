@@ -8,11 +8,9 @@ All sample code listed for the methods can be found here in [test_readme_example
 [add_child_autoqfree](#add_child_autoqfree)|
 [autofree](#autofree)|
 [autoqfree](#autoqfree)|
-[clear_double_parameter_overrides](#clear_double_parameter_overrides) |
 [compare_deep](#compare_deep) |
 [compare_shallow](#compare_shallow) |
 [double](#double) |
-[double_parameter_override](#double_parameter_override) |
 [get_call_parameters](#get_call_parameters) |
 [get_non_matching_array_indexes](#get_non_matching_array_indexes) |
 [get_signal_emit_count](#get_signal_emit_count) |
@@ -1052,22 +1050,6 @@ func test_illustrate_yield_to_with_more_time():
 #### <a name="double"> double(path_or_class, inner_class_path=null) </a>
 This will return a double of a class.  See [Doubles](Doubles) for more information.
 
-#### <a name="double_parameter_override"> double_parameter_override(path_or_class, p2, p3, p4=null) </a>
-This will override the signature of the method in a double to have N parameters.  This must be called __BEFORE__ `double` is called.  All overrides are cleared by GUT after each test script.  This is useful when dealing with `vararg` methods provided by Godot or when working with GDNative objects in some cases.
-
-All overridden parameters are defaulted to null (this is done for all doubled parameters).
-
-This method supports the "double parameter pattern" of `path_or_class` then an optional "sub path" for inner classes.  The last two parameters are the method name to alter and the number of parameters it should have, in that order.
-
-Example:
-```
-double_parameter_override('res://foo.gd', 'bar', 5)
-double_parameter_override(Foo, 'bar', 5)
-double_parameter_override('res://foo.gd', 'BarClass', 'some_method', 5)
-```
-
-#### <a name="clear_double_parameter_overrides">clear_double_parameter_overrides() </a>
-Clears any overrides created by `double_parameter_override`.  Overrides are cleared between test scripts, but maybe you want to do it sooner.  Use this then.
 
 #### <a name="simulate"> simulate(obj, times, delta) </a>
 This will call `_process` or `_physics_process` on the passed in object and all children of the object.  It will call them `times` times and pass in `delta` to each call.  See [Simulate](Simulate) for more information.
