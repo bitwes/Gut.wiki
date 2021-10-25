@@ -33,9 +33,22 @@ The next few steps cover the suggested configuration.  Feel free to deviate wher
 	* `res://test/unit`
 	* `res://test/integration`
 
-You can run test through a scene or from the [Command Line](Command-Line).  The next instructions are for running with a scene.
 
-1.  Create a scene that will use Gut to run your tests at `res://test/tests.tscn`
+# Run tests from the GUT Panel
+As of 7.2.0 GUT now supports running through the Editor.
+[[https://raw.githubusercontent.com/wiki/bitwes/Gut/images/gut_panel.png|alt=gut_panel]]
+
+Set the test directories in the settings panel (below) and click "Run All".  That's all there is to it.
+
+Here is all the settings available for the GUT panel.  Each label has a tooltip for more information.
+[[https://raw.githubusercontent.com/wiki/bitwes/Gut/images/gut_settings.png|alt=gut_settingsl]]
+
+You can run test through a scene or from the [Command Line](Command-Line).
+
+# Run tests using a scene.
+You can also create a scene to run your test scripts.  This can be useful for running tests on different devices.  The configuration for the scene is separate from the GUT Panel and must be done in the Property Inspector for the GUT control.
+
+1.  Create a scene that will use Gut to run your tests at `res://test/tests.tscn` (for example)
 	* Add a Gut object the same way you would any other object.
 	* Click "Add/Create Node"
 	* type "Gut"

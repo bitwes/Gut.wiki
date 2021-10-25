@@ -1,5 +1,5 @@
 # <a name="gut_settings"> Gut Settings
-The following settings are accessible in the Inspector.
+These settings are for the GUT node that can be added to a scene.
 
 | Setting | Description|
 | --- | --- |

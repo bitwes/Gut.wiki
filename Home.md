@@ -6,8 +6,8 @@ GUT (Godot Unit Test) is a utility for writing tests for your Godot Engine game.
 
 
 # Getting Started
-* [Install](Install)
 * [Quick Start](Quick-Start)
+* [Install](Install)
 * [Asserts and Methods](Asserts-and-Methods)
 * [Creating Tests](Creating-Tests)
 * [Gut Settings and Methods](Gut-Settings-And-Methods)

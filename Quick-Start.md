@@ -1,4 +1,4 @@
-This page contains brief descrptions of many of GUT's features.  Each section has a "More information" link where more in depth documentation can be found.
+This page contains brief descrptions of many of GUT's features.  Most sections have a "More information" link where more in depth documentation can be found.
 
 * [Setup](#setup)
 * [Creating Tests](#creating_tests)
@@ -11,6 +11,15 @@ This page contains brief descrptions of many of GUT's features.  Each section ha
 
 # <a name = "setup"> Setup
 Setup doesn't get any simplier than what is already on the [install page.](Install)
+
+
+# <a name = "run"> Run Tests
+Configure the GUT Panel to find your tests and use the various "Run" buttons to run your entire test suite or specific scripts/tests.
+[[https://raw.githubusercontent.com/wiki/bitwes/Gut/images/gut_panel.png|alt=gut_panel]]
+
+Mouse-over labels and buttons in the GUT panel for more information.  You can even set keyboard shortcuts for all of the GUT panel actions.
+
+You can also run tests via the [command line](Command-Line) or by [creating a scene]((Install)).
 
 # <a name = "creating_tests">Creating Tests
 [More Information](Creating-Tests)
@@ -119,7 +128,7 @@ Partial doubles have all the same properties of a double except they retain the 
 var double_bar = partial_double('res://bar.tscn').instance()
 # the foo method will do nothing always now
 stub(double_bar, 'foo').to_do_nothing()
-# the something method will return 27 when passed 32, 
+# the something method will return 27 when passed 32,
 # but act normally when passed anything else.
 stub(double_bar, 'something').to_return(27).when_passed(32)
 # example of spying
