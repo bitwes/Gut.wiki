@@ -26,7 +26,10 @@ GUT (Godot Unit Test) is a utility for writing tests for your Godot Engine game.
 * [Exporting Results](Export-Test-Results)
 
 
-# GUI
+# Editor GUI
+[[https://raw.githubusercontent.com/wiki/bitwes/Gut/images/gut_panel.png|alt=gut_panel]]
+
+# GUT GUI
 [[https://raw.githubusercontent.com/wiki/bitwes/Gut/images/GutGui.png|alt=gutgui]]
 
 1.  Output Box.
