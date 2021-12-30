@@ -1,8 +1,10 @@
 # Input Sender
-The `InputSender` class can be used to send `InputEvent*` events to various objects.  It also allows you to script out a series of inputs and play them back in real time.  Some examples of use would be to:
+The `InputSender` class can be used to send `InputEvent*` events to various objects.  It also allows you to script out a series of inputs and play them back in real time.  You could use it to:
 * Verify that jump height depends on how long the jump button is pressed.
 * Double tap a direction performs a dash.
-* Down, Down Forward, Forward + punch throws a fireball.
+* Down, Down-Forward, Forward + punch throws a fireball.
+
+And much much more.
 
 # Methods
 |
@@ -38,20 +40,75 @@ The `InputSender` class can be used to send `InputEvent*` events to various obje
 
 
 # Usage
-* InputSender
-* Recievers
-    * Order events are sent (place in queue, `_input`, `_gui_input`, `_unhandled_input`)
-* `Input` as Reciever
-    * Need to `release_all` and `clear`
-* release_all
-* wait_secs
-* wait_frames
-* wait (secs and frame format)
-* hold_for
-* idle signal
+The `InputSender` class operates on one or more receivers.  It will create and send `InputEvent` instances to all of its receivers.
+
+There are two ways you could be processing your input.  You could be using the `_input` events to receive input events and process them.  The other way is to interact with the `Input` global and detect input the `_process` and `_physics_process` methods.  `InputSender` works with both approaches, but using `InputSender` differs for each approach.  Read the sections below to learn the best way to use `InputSender` with your game.
+
+
+## Chaining Input Events
+The `InputSender` methods return the instance so you can chain multiple calls together to script out a sequence of inputs.  The sequence is immediately started.  When the sequence finishes the `'idle'` signal is emitted.
+
+```
+var player = Player.new()
+var sender = InputSender.new(player)
+
+# press a, then b, then release a, then release b
+sender.key_down("a").wait(.1)\
+    .key_down(KEY_B).wait(.1)\
+    .key_up("a").wait(.1)\
+    .key_up(KEY_B)
+yield(sender, 'idle')
+```
+
+Any events that do not have a `wait` or `hold_for` call in between them will be fired on the same frame.
+```
+# checking for is_action_just_pressed for "jump" and "fire" will be true in the same frame.
+sender.action-down("jump").action_down("fire")
+```
+
+You can use a trailing `wait` to give the result of the input time to play out
+```
+# wait an extra .2 seconds at the end so that asserts will be run after the
+# shooting animation finishes.
+sender.action_down("shoot").hold_for(1).wait(.2)
+yield(sender, 'idle')
+```
+
+## Using an Object as a Receiver
+When you use an instance of an object as a receiver, `InputSender` will send `InputEvent` instances to the various `input` methods.  They will be called in this order:
+1.  `_input`
+1.  `_gui_input`
+1.  `_unhandled_input`
+
+When there are multipe receivers, each receiver will be called in the order they were added.  All three `_input` methods will be called on each reciever then the `InputSender` will move to the next receiver.
+
+When using objects as recievers it is recommended that each test create its own instance of `InputSender`.  `InputSender` retains information about what actions/buttons/etc have been pressed.  By creating a new instance in each test, you don't have to worry about clearing this state between tests.
+
+If you are processing input by directly interacting with the `Input` global, then you should follow the instructions in the next section.
+``` gdscript
+func test_shoot():
+    var player = Player.new()
+    var sender = InputSender.new(player)
+
+    sender.action_down("shoot")
+    assert_true(player.is_shooting())
+```
+
+
+## Using `Input` as a Receiver
+When `Input` is used as a reciever `Input` will send all inputs it receives from the `InputSender` to every object that has been added to the tree.  `Input` will treat all the events it gets exactly the same as if the events were triggered from hardware.  This means all the `is_action_just_pressed` and similar functions will work the same.  The `InputEvent` instances will also be sent to the various `_input` methods on objects in the tree in whatever order `Input` desires.
+
+Using `Input` makes testing objects that handle input via `_process` or `_process_delta` much easier but you have to be a little careful when using it though.  Since the `Input` instance is global and retains its state for the duration of the test run.
+
+1.  You should declare your `InputSender` instance at the class level.  You will need access to it in the `after_each` method.
+1.  Call `release_all` on the `InputSender` in `after_each`.  This makes sure that `Input` doesn't think that a button is pressed when you don't expect it to be.  If `Input` thinks a button is pressed, it will not send any "down" events until it gets an "up" event.
+1.  Call `clear` on the `InputSender` in `after_each`.  This clears out any state the `InputSender` has.  It tracks inputs so that functions like `hold_for` can create dyanmic "up" events, as well as various other things.  Calling `clear` makes sure that `InputSender` state does not leak from one test to another.
+1.  You must ALWAYS yield to the `idle` signal or your objects will not get a chance to process the frame the `Input` was sent on (`_process` and `_physics_process` will not be called without a yield).
+
 
 # Examples
-These are examples of scripting out inputs and sending them to `Input`.  The `Player` class in these examples would be handling input in `_process_physics`.
+These are examples of scripting out inputs and sending them to `Input`.  The `Player` class in these examples would be handling input in `_process` or `_process_physics`.
+
 ``` gdscript
 extends GutTest
 
@@ -69,14 +126,20 @@ func after_each():
     _sender.clear()
 
 
+# In this test we press and hold the jump button for .1 seconds then wait
+# another .3 seconds for the jump to take take place.  We then assert that
+# the character has moved up between 4 and 5 pixels.
 func test_tapping_jump_jumps_certain_height():
     var player = add_child_autofree(Player.new())
 
-    _sender.action_down("jump").hold_for(.1)
+    _sender.action_down("jump").hold_for(.1).wait(.3)
     yield(_sender, 'idle')
 
     assert_between(player.position.y, 4, 5)
 
+
+# This is similar to the other test but we hold jump for longer and then
+# verify the player jumped higher.
 func test_holding_jump_jumps_higher():
     var player = add_child_autofree(Player.new())
 
@@ -85,17 +148,42 @@ func test_holding_jump_jumps_higher():
 
     assert_between(player.position.y, 7, 8)
 
+
+# This tests throwing a fireball, like with Ryu or Ken from Street Fighter.
+# Note that there is not a hold_for after "forward" and the key_down for
+# fierce punch (FP) immediately after.  This means the "forward" motion AND
+# FP are pressed in the same frame.
 func test_fireball_input():
     var player = add_child_autofree(Player.new())
 
-    _sender.action_down("down").hold_for(.1)\
-        .action_down("down_forward").hold_for(.1)\
+    _sender.action_down("down").hold_for("2f")\
+        .action_down("down_forward").hold_for("2f")\
         .action_down("forward").key_down("FP")
     yield(_sender, 'idle')
 
     assert_true(player.is_throwing_fireball())
 
+
+# In this example we are testing that two actions in combination cause the
+# player to slide.  Note that there is no release of the actions in this
+# test.  This is a good example of why using release_all in after_each makes
+# the tests simplier to write and prevents leaking of inputs from one test to
+# another.
+func test_holding_down_and_jump_does_slide():
+    var player = add_child_autofree(Player.new())
+
+    _sender.action_down("down").wait("1f")\
+        .action_down("jump").wait("2f")
+    yield(_sender, 'idle')
+
+    assert_gt(player.velocity.x, 0)
 ```
+
+
+# Gotchas
+* When using `Input` as a receiver, everything in the tree gets the signals AND any actual inputs from hardware will be sent as well.  It's best not to touch anything when running these tests.
+* If you use a class level `InputSender` and forget to call `release_all` and `clear` between tests then things will eventually start behaving weird and your tests will pass/fail in unpredictable ways.
+
 
 # Functions
 __<a name="new">new(receiver=null)</a>__<br/>
@@ -133,22 +221,48 @@ __<a name="hold_for">hold_for(duration)</a>__<br/>
 This is a special `wait` that will emit the previous input queue item with `pressed = false` after a delay.  If you pass a number then it will wait that many seconds.  You can also use the `"4f"` format to wait a specific number of frames.
 
 For example `sender.action_down('jump').hold_for("10f")` will cause two `InputEventAction` instances to be sent.  The "jump-down" event from `action_down` and then a "jump-up" event after 10 frames.
-```
 
-```
+__<a name="mouse_set_position">mouse_set_position(position, global_position=null)</a>__<br/>
+Sets the mouse's position.  This does not send an event.  This position will be used for the next call to `mouse_relative_motion`.
+
 
 # Sending InputEvents
 __<a name="send_event">send_event(event)</a>__<br/>
-__<a name="key_up">key_up(which)</a>__<br/>
+Create your own event and use this to send it to all receivers.
+
 __<a name="key_down">key_down(which)</a>__<br/>
+Sends a `InputEventKey` event with `pressed` = `true`.  `which` can be a character or a `KEY_*` constant.
+
+__<a name="key_up">key_up(which)</a>__<br/>
+Sends a `InputEventKey` event with `pressed` = `false`.  `which` can be a character or a `KEY_*` constant.
+
 __<a name="key_echo">key_echo()</a>__<br/>
-__<a name="action_up">action_up(which, strength=1.0)</a>__<br/>
+Sends an echo `InputEventKey` event of the last key event.
+
+
 __<a name="action_down">action_down(which, strength=1.0)</a>__<br/>
+Sends a "action down" `InputEventAction` instance.  `which` is the name of the action defined in the Key Map.
+
+__<a name="action_up">action_up(which, strength=1.0)</a>__<br/>
+Sends a "action up" `InputEventAction` instance.  `which` is the name of the action defined in the Key Map.
+
 __<a name="mouse_left_button_down">mouse_left_button_down(position, global_position=null)</a>__<br/>
+Sends a "button down" `InputEventMouseButton` for the left mouse button.
+
 __<a name="mouse_left_button_up">mouse_left_button_up(position, global_position=null)</a>__<br/>
+Sends a "button up" `InputEventMouseButton` for the left mouse button.
+
 __<a name="mouse_double_click">mouse_double_click(position, global_position=null)</a>__<br/>
+Sends a "double click" `InputEventMouseButton` for the left mouse button.
+
 __<a name="mouse_right_button_down">mouse_right_button_down(position, global_position=null)</a>__<br/>
+Sends a "button down" `InputEventMouseButton` for the right mouse button.
+
 __<a name="mouse_right_button_up">mouse_right_button_up(position, global_position=null)</a>__<br/>
+Sends a "button up" `InputEventMouseButton` for the right mouse button.
+
 __<a name="mouse_motion(">mouse_motion(position, global_position=null)</a>__<br/>
+Sends a "InputEventMouseMotion" to move the mouse the specified postions.
+
 __<a name="mouse_relative_motion">mouse_relative_motion(offset, speed=Vector2(0, 0))</a>__<br/>
-__<a name="mouse_set_position">mouse_set_position(position, global_position=null)</a>__<br/>
+Sends a "InputEventMouseMotion" that moves the mouse `offset` from the last `mouse_motion` or `mouse_set_position` call.
