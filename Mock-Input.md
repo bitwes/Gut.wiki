@@ -59,6 +59,7 @@ sender.key_down("a").wait(.1)\
     .key_up(KEY_B)
 yield(sender, 'idle')
 ```
+The `InputSender` will emit the `idle` signal when all inputs in a sequence have been sent and all `waits` have expired.
 
 Any events that do not have a `wait` or `hold_for` call in between them will be fired on the same frame.
 ```
