@@ -7,7 +7,7 @@ This option is enabled by default.  You can disable it in the scene by uncheckin
 If you run your tests with the Godot `--verbose` flag from the command line then Godot will print out all the stray nodes and references at the end.  You can also print out just the stray nodes yourself if you use a [post-run script](Hooks.md).
 
 ```
-extends 'res://addons/gut/hook_script.gd'
+extends GutHookScript
 
 func run():
     # Note, this will node will be included in the stray node list.

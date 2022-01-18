@@ -10,7 +10,7 @@ There are some scenarios where it is desireable to run a test numerous times wit
 
 ## Example
 ```gdscript
-extends 'res://addons/gut/test.gd'
+extends GutTest
 
 var foo_params = [[1, 2, 3], ['a', 'b', 'c']]
 

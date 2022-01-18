@@ -5,7 +5,7 @@
 Here's a sample test script.  Copy the contents into the file `res://test/unit/test_example.gd` then run your scene.  If everything is setup correctly then you'll see some passing and failing tests.  If you don't have "Run on Load" checked in the editor, you'll have to hit the ">" button on the dialog window.
 
 ``` gdscript
-extends "res://addons/gut/test.gd"
+extends GutTest
 func before_each():
 	gut.p("ran setup", 2)
 
@@ -36,7 +36,7 @@ func test_something_else():
 
 # Creating tests
 All test scripts must extend the test class.
-* `extends "res://addons/gut/test.gd"`
+* `extends GutTest`
 
 Each test script has optional setup and teardown methods that you can provide an implementation for.  These are called by Gut at various stages of execution.  They take no parameters.
  * `before_each()`:  Runs before each test.
@@ -56,10 +56,10 @@ You can group tests together using Inner Classes. These classes must start with 
 
 ## Simple Example
 ```
-extends 'res://addons/gut/test.gd'
+extends GutTest
 
 class TestFeatureA:
-	extends 'res://addons/gut/test.gd'
+	extends GutTest
 
 	var Obj = load('res://scripts/object.gd')
 	var _obj = null
@@ -71,7 +71,7 @@ class TestFeatureA:
 		assert_true(_obj.is_something_cool(), 'Should be cool.')
 
 class TestFeatureB:
-	extends 'res://addons/gut/test.gd'
+	extends GutTest
 
 	var Obj = load('res://scripts/object.gd')
 	var _obj = null

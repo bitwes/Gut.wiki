@@ -26,7 +26,7 @@ You can also run tests via the [command line](Command-Line) or by [creating a sc
 
 All test scripts must extend the `test.gd` script supplied by GUT.
 ```
-extends "res://addons/gut/test.gd"
+extends GutTest
 ```
 There are various asserts and helpers that are listed [here](Asserts-and-Methods)
 
@@ -38,7 +38,7 @@ Setup and teardown methods:
 
 Any method that starts with "test" will be run as a test.
 ``` gdscript
-extends "res://addons/gut/test.gd"
+extends GutTest
 
 func before_all():
 	gut.p("Runs once before all tests")
@@ -61,10 +61,10 @@ func test_assert_eq_number_equal():
 
 You can use inner classes to group tests together.  The class name must start with "Test" and it also must extend `test.gd`.
 ``` gdscript
-extends "res://addons/gut/test.gd"
+extends GutTest
 
 class TestSomeAspects:
-	extends "res://addons/gut/test.gd"
+	extends GutTest
 
 	func test_assert_eq_number_not_equal():
 		assert_eq(1, 2, "Should fail.  1 != 2")
@@ -73,7 +73,7 @@ class TestSomeAspects:
 		assert_eq('asdf', 'asdf', "Should pass")
 
 class TestOtherAspects:
-	extends "res://addons/gut/test.gd"
+	extends GutTest
 
 	func test_assert_true_with_true():
 		assert_true(true, "Should pass, true is true")

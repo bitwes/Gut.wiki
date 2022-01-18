@@ -18,7 +18,7 @@ Here is sample code to export results in a post-run hook script.  See [Hooks](Ho
 
 Note that `JunitXmlExport` and `gut` are defined by the parent script `res://addons/gut/hook_script.gd`
 ``` gdscript
-extends  'res://addons/gut/hook_script.gd'
+extends GutHookScript
 
 func run() # called automatically by Gut
 	var exporter = JunitXmlExport.new()

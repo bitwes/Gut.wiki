@@ -11,7 +11,7 @@ There are options for the command line and editor node to specify an Inner Test 
 # Example
 Given the following test script defined at `res://test/unit/some_example.gd`
 ```
-extends "res://addons/gut/test.gd"
+extends GutTest
 
 func before_all():
 	gut.p('script:  pre-run')
@@ -29,7 +29,7 @@ func test_something():
 	assert_true(true)
 
 class TestClass1:
-	extends "res://addons/gut/test.gd"
+	extends GutTest
 
 	func before_all():
 		gut.p('TestClass1:  pre-run')

@@ -79,11 +79,11 @@ A standard memory leak test will create an object, free it, and then verify that
 
 ```gdscript
 # res://test/unit/test_foo.gd
-extends 'res://addons/gut/test.gd'
+extends GutTest
 ...
 
 class TestLeaks:
-    extends 'res://addons/gut/test.gd'
+    extends GutTest
     var Foo = load('res://foo.gd')
 
     func test_no_leaks():

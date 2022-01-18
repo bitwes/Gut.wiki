@@ -3,7 +3,7 @@ Pre-run and post-run hooks allow you to take any initialization steps or verify 
 
 Hook scripts can be set through the editor, through a command line option or in the `.gutconfig.json` file.
 
-All Hook scripts must inherit from [`res://addons/gut/hook_script.gd`](https://github.com/bitwes/Gut/blob/master/addons/gut/hook_script.gd).  If the pre-run or post-run scripts specified do not exist or do not extend `res://addons/gut/hook_script.gd` then the run will be aborted before any tests are run.
+All Hook scripts must inherit from [`GutHookScript`](https://github.com/bitwes/Gut/blob/master/addons/gut/hook_script.gd).  If the pre-run or post-run scripts specified do not exist or do not extend `GutHookScript` then the run will be aborted before any tests are run.
 
 All Hook scripts have access to the GUT instance that is running the tests via the `gut` property defined in `hook_script.gd`.  This is set after initializing the script.
 
@@ -15,7 +15,7 @@ GUT executes the `run()` method in  each of the Hook scripts.  Place your  custo
 
 
 # Setup
-Create scripts that inherit from `res://addons/gut/hook_script.gd`, implement the `run()` method, and set their paths either through the editor, command line or  `.gutconfig.json`.
+Create scripts that inherit from `GutHookScript`, implement the `run()` method, and set their paths either through the editor, command line or  `.gutconfig.json`.
 
 #### Editor
 The GUT node has `pre_run_script` and `post_run_script` properties to set the path to your Hook scripts.
@@ -27,7 +27,7 @@ The command line `-gpre_run_script` and `-gpost_run_script` options.  You can al
 
 
 # Features
-The following features are available to scripts that inherit from `res://addons/gut/hook_script.gd`.  Not all features are usable by all hooks.  Details below.
+The following features are available to scripts that inherit from `GutHookScript`.  Not all features are usable by all hooks.  Details below.
 * `gut` - the GUT instance running tests.
 * `abort()` - abort the test run.
 * `set_exit_code(code)` - Set the code to be returned when the command line finishes.
