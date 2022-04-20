@@ -1,6 +1,7 @@
 # <a name="gut_settings"> Gut Settings
-These settings are for the GUT node that can be added to a scene.
+These settings are for the GUT node that can be added to a scene.  The most common scenario for using a scene (now that we have the GutPanel) is to run tests in a depoloyed build.  These are not the settings for the in-editor GutPanel.  Mouse over settings in the GutPanel for description.
 
+When using a GUT node in a scene, the following settings can be found in the Inspector.
 | Setting | Description|
 | --- | --- |
 | Run On Load|  Flag to indicate if Gut should start running tests when loaded.|

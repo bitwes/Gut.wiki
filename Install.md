@@ -2,8 +2,6 @@
 GUT is a Godot Plugin.  You can download it directly or install it from the Asset Lib in the Godot Editor.
 
 ## Installing from in-editor Godot Asset Lib
-Follow the instructions or checkout this tutorial by Rainware:  https://www.youtube.com/watch?v=vBbqlfmcAlc
-
 1.  Click the AssetLib button at the top of the editor
 1.  Search for "Gut"
 1.  Click it.
@@ -14,39 +12,44 @@ Follow the instructions or checkout this tutorial by Rainware:  https://www.yout
 
 Finish the install by following the instructions in [Setup](#setup) below.
 
-## Installing Download
-Download and extract the zip from the [releases](https://github.com/bitwes/gut/releases) or from the [Godot Asset Library](https://godotengine.org/asset-library/asset/54).
+## Download and install
+Download the zip from the [releases](https://github.com/bitwes/gut/releases) or from the [Godot Asset Library](https://godotengine.org/asset-library/asset/54).
 
 Extract the zip and place the `gut` directory into your `addons` directory in your project.  If you don't have an `addons` folder at the root of your project, then make one and THEN put the `gut` directory in there.
 
-Finish the install by following the instructions in [Setup](#setup) below.
+Finish the install by following the instructions in Setup below.
 
 # <a name="setup">Setup
 #### Activate
 1.  From the menu choose Project->Project Settings, click the Plugins tab and activate Gut.
 
-#### Setup Your Project to Run Tests
+#### Setup directories for tests
 The next few steps cover the suggested configuration.  Feel free to deviate where you see fit.
 
-1.  Create directories to store your tests and test related code
+1.  Create directories to store your tests and test related code (suggested config)
 	* `res://test`
 	* `res://test/unit`
 	* `res://test/integration`
 
-
-# Run tests from the GUT Panel
-As of 7.2.0 GUT now supports running through the Editor.
-[[https://raw.githubusercontent.com/wiki/bitwes/Gut/images/gut_panel.png|alt=gut_panel]]
+# Running Tests
+## Run tests from the GUT Panel
+As of 7.2.0 GUT supports running through the Editor.
 
 Set the test directories in the settings panel (below) and click "Run All".  That's all there is to it.
 
-Here is all the settings available for the GUT panel.  Each label has a tooltip for more information.
-[[https://raw.githubusercontent.com/wiki/bitwes/Gut/images/gut_settings.png|alt=gut_settingsl]]
+[[https://raw.githubusercontent.com/wiki/bitwes/Gut/images/gut_panel.png|alt=gut_panel]]
 
-You can run test through a scene or from the [Command Line](Command-Line).
 
-# Run tests using a scene.
-You can also create a scene to run your test scripts.  This can be useful for running tests on different devices.  The configuration for the scene is separate from the GUT Panel and must be done in the Property Inspector for the GUT control.
+## Run tests from the command line
+GUT comes with a command line interface, more info can be found on the [Command Line](Command-Line) page.
+
+
+## Run tests through VSCode
+There is also a VSCode plugin that you can use to run tests directly from VSCode.  You can find the plugin and related documentation [here](https://github.com/bitwes/gut-extension).
+
+
+## Run tests using a scene.
+You can also create a scene to run your test scripts.  This can be useful for running tests in your deployed game, making it possible to run tests on the different devices you install your game on.  The configuration for the scene is separate from the GUT Panel and must be done in the Property Inspector for the GUT control.
 
 1.  Create a scene that will use Gut to run your tests at `res://test/tests.tscn` (for example)
 	* Add a Gut object the same way you would any other object.
@@ -59,7 +62,6 @@ You can also create a scene to run your test scripts.  This can be useful for ru
 
 A full description of all GUT settings can be found [here](Gut-Settings-And-Methods).
 
-That's it.  The next step is to make some tests.
 
 ## Where to next?
 * [Creating Tests](Creating-Tests)<br/>

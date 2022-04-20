@@ -42,7 +42,53 @@ And much much more.
 # Usage
 The `InputSender` class operates on one or more receivers.  It will create and send `InputEvent` instances to all of its receivers.
 
-There are two ways you could be processing your input.  You could be using the `_input` events to receive input events and process them.  The other way is to interact with the `Input` global and detect input the `_process` and `_physics_process` methods.  `InputSender` works with both approaches, but using `InputSender` differs for each approach.  Read the sections below to learn the best way to use `InputSender` with your game.
+There are two ways you could be processing your input.  You could be using the `_input` events to receive input events and process them.  The other way is to interact with the `Input` global and detect input in the `_process` and `_physics_process` methods.  `InputSender` works with both approaches, but using `InputSender` differs for each approach.  Read the sections below to learn the best way to use `InputSender` with your game.
+
+## Using an Object as a Receiver
+When you use an instance of an object as a receiver, `InputSender` will send `InputEvent` instances to the various `input` methods.  They will be called in this order:
+1.  `_input`
+1.  `_gui_input`
+1.  `_unhandled_input`
+
+When there are multipe receivers, each receiver will be called in the order they were added.  All three `_input` methods will be called on each reciever then the `InputSender` will move to the next receiver.
+
+When using objects as recievers it is recommended that each test create its own instance of `InputSender`.  `InputSender` retains information about what actions/buttons/etc have been pressed.  By creating a new instance in each test, you don't have to worry about clearing this state between tests.
+
+If you are processing input by directly interacting with the `Input` global, then you should follow the instructions in the next section.
+``` gdscript
+func test_shoot():
+    var player = Player.new()
+    var sender = InputSender.new(player)
+
+    sender.action_down("shoot")
+    assert_true(player.is_shooting())
+```
+
+## Using `Input` as a Receiver
+When `Input` is used as a reciever `Input` will send all inputs it receives from the `InputSender` to every object that has been added to the tree.  `Input` will treat all the events it gets exactly the same as if the events were triggered from hardware.  This means all the `is_action_just_pressed` and similar functions will work the same.  The `InputEvent` instances will also be sent to the various `_input` methods on objects in the tree in whatever order `Input` desires.
+
+Using `Input` makes testing objects that handle input via `_process` or `_process_delta` much easier but you have to be a little careful when using it though.  Since the `Input` instance is global and retains its state for the duration of the test run.
+
+1.  You should declare your `InputSender` instance at the class level.  You will need access to it in the `after_each` method.
+1.  Call `release_all` on the `InputSender` in `after_each`.  This makes sure that `Input` doesn't think that a button is pressed when you don't expect it to be.  If `Input` thinks a button is pressed, it will not send any "down" events until it gets an "up" event.
+1.  Call `clear` on the `InputSender` in `after_each`.  This clears out any state the `InputSender` has.  It tracks inputs so that functions like `hold_for` can create dyanmic "up" events, as well as various other things.  Calling `clear` makes sure that `InputSender` state does not leak from one test to another.
+1.  You must ALWAYS yield before making an assert or your objects will not get a chance to process the frame the `Input` was sent on (`_process` and `_physics_process` will not be called without a yield).
+
+``` gdscript
+var _sender = InputSender.new(Input)
+
+func after_each():
+    _sender.release_all()
+    _sender.clear()
+
+func test_shoot():
+    var player = Player.new()
+
+    _sender.action_down("shoot").wait_frames(1)
+    yield(_sender, 'idle')
+
+    assert_true(player.is_shooting())
+```
 
 
 ## Chaining Input Events
@@ -74,37 +120,6 @@ You can use a trailing `wait` to give the result of the input time to play out
 sender.action_down("shoot").hold_for(1).wait(.2)
 yield(sender, 'idle')
 ```
-
-## Using an Object as a Receiver
-When you use an instance of an object as a receiver, `InputSender` will send `InputEvent` instances to the various `input` methods.  They will be called in this order:
-1.  `_input`
-1.  `_gui_input`
-1.  `_unhandled_input`
-
-When there are multipe receivers, each receiver will be called in the order they were added.  All three `_input` methods will be called on each reciever then the `InputSender` will move to the next receiver.
-
-When using objects as recievers it is recommended that each test create its own instance of `InputSender`.  `InputSender` retains information about what actions/buttons/etc have been pressed.  By creating a new instance in each test, you don't have to worry about clearing this state between tests.
-
-If you are processing input by directly interacting with the `Input` global, then you should follow the instructions in the next section.
-``` gdscript
-func test_shoot():
-    var player = Player.new()
-    var sender = InputSender.new(player)
-
-    sender.action_down("shoot")
-    assert_true(player.is_shooting())
-```
-
-
-## Using `Input` as a Receiver
-When `Input` is used as a reciever `Input` will send all inputs it receives from the `InputSender` to every object that has been added to the tree.  `Input` will treat all the events it gets exactly the same as if the events were triggered from hardware.  This means all the `is_action_just_pressed` and similar functions will work the same.  The `InputEvent` instances will also be sent to the various `_input` methods on objects in the tree in whatever order `Input` desires.
-
-Using `Input` makes testing objects that handle input via `_process` or `_process_delta` much easier but you have to be a little careful when using it though.  Since the `Input` instance is global and retains its state for the duration of the test run.
-
-1.  You should declare your `InputSender` instance at the class level.  You will need access to it in the `after_each` method.
-1.  Call `release_all` on the `InputSender` in `after_each`.  This makes sure that `Input` doesn't think that a button is pressed when you don't expect it to be.  If `Input` thinks a button is pressed, it will not send any "down" events until it gets an "up" event.
-1.  Call `clear` on the `InputSender` in `after_each`.  This clears out any state the `InputSender` has.  It tracks inputs so that functions like `hold_for` can create dyanmic "up" events, as well as various other things.  Calling `clear` makes sure that `InputSender` state does not leak from one test to another.
-1.  You must ALWAYS yield to the `idle` signal or your objects will not get a chance to process the frame the `Input` was sent on (`_process` and `_physics_process` will not be called without a yield).
 
 
 # Examples
