@@ -13,15 +13,17 @@ And much much more.
 [release_all](#release_all)|
 [clear](#clear)|
 [is_idle](#is_idle)|
-[send_event](#send_event)|
 [wait](#wait)|
 [wait_frames](#wait_frames)|
 [wait_secs](#wait_secs)|
 [hold_for](#hold_for)|
 [mouse_set_position](#mouse_set_position)|
+[set_auto_flush_input](#set_auto_flush_input)|
+[get_auto_flush_input](#get_auto_flush_input)|
 
 # Sending InputEvents
 |
+[send_event](#send_event)|
 [action_down](#action_down)|
 [action_up](#action_up)|
 [key_down](#key_down)|
@@ -65,6 +67,12 @@ func test_shoot():
 ```
 
 ## Using `Input` as a Receiver
+!!! <b>`Input.use_accumualted_input` DISCLAIMER <b/>!!!
+
+In Godot 3.4 `Input.use_accumualted_input` is disabled by default (even though the documentation indicates otherwise).  In Godot 3.5 it is enabled by default.  This changes the way that `Input` buffers events that are sent to it.  See the section below about `use_accumulated_input` before continuing.
+<hr>
+
+
 When `Input` is used as a reciever `Input` will send all inputs it receives from the `InputSender` to every object that has been added to the tree.  `Input` will treat all the events it gets exactly the same as if the events were triggered from hardware.  This means all the `is_action_just_pressed` and similar functions will work the same.  The `InputEvent` instances will also be sent to the various `_input` methods on objects in the tree in whatever order `Input` desires.
 
 Using `Input` makes testing objects that handle input via `_process` or `_process_delta` much easier but you have to be a little careful when using it though.  Since the `Input` instance is global and retains its state for the duration of the test run.
@@ -200,6 +208,68 @@ func test_holding_down_and_jump_does_slide():
 * When using `Input` as a receiver, everything in the tree gets the signals AND any actual inputs from hardware will be sent as well.  It's best not to touch anything when running these tests.
 * If you use a class level `InputSender` and forget to call `release_all` and `clear` between tests then things will eventually start behaving weird and your tests will pass/fail in unpredictable ways.
 
+## Understanding Input.use_accumulated_input
+When `use_accumualted_input` is enabled, `Input` waits to process input until the end of a frame.  This means that if you do not flush the buffer or there are no "waits" or calls to `yeild` before you test how input was processed then your tests will fail.
+
+### Testing with use_accumulated_input
+#### Recommended approaches
+1.  If you game does not want to have `use_accumulated_input` enabled, then disable it in a an Autoload.  GUT loads autoloads before running so this will disable it for all tests.
+1.  Always have a trailing `wait` when sending input `_sender.key_down('a').wait('10f')`.  In testing, 6 frames wasn't enough but 7 was _(for reasons I don't understand but probably should so I made I used 10 frames for good measure)_.
+1.  After sending all your input, call `Input.flush_buffered_events`.  Only use this in the specific cases where you know you want to send inputs immediately since this is NOT how your game will actually receive inputs.
+
+#### Other ways that aren't so good.
+If you use these approaches you should quarantine these tests in their own Inner Class or script so that they do not influence other tests that do not expect the buffer to be constantly flushed or `use_accumulated_input` to be disabled.
+1.  In GUT 7.4.0 `InputSender` has an `auto_flush_input` property which is disabled by default.  When enabled this will call `Input.flush_buffered_events` after each input sent through an `InputSender`.  This is a bit dangerous since this can cause some of your tests to not test the way your game will recieve input when playing the game.
+1.  You can disable `use_accumulated_input` in `before_all` and re-enable in `after_all`.  Just like with `auto_flush_input`, this has the potential to not test all inputs the same way as your game will get them when playing the game.
+
+### Examples
+The following assume `use_accumulated_input` is enabled and uses Godot 3.5 syntax.  In 3.4 you have to call `set_use_accumulated_input`.  There is no way to check the value of this flag in 3.4.
+```gdscript
+extends GutTest
+
+var _sender = InputSender.new(Input)
+
+func before_all():
+    InputMap.add_action("jump")
+
+func after_each():
+    _sender.release_all()
+    _sender.clear()
+
+func test_when_uai_enabled_input_not_processed_immediately():
+    _sender.key_down('a')
+    assert_false(Input.is_key_pressed(KEY_A))
+
+func test_when_uai_enabled_just_pressed_is_not_processed_immediately():
+    _sender.action_down('jump')
+    assert_false(Input.is_action_just_pressed('jump'))
+
+func test_when_uai_enabled_waiting_makes_button_pressed():
+    # wait 10 frames.  In testing, 6 frames failed, but 7 passed.  Added 3 for
+    # good measure.
+    _sender.key_down(KEY_Y).wait('10f')
+    yield(_sender, 'idle')
+    assert_true(_sender.is_key_pressed(KEY_Y))
+    assert_true(Input.is_key_pressed(KEY_Y))
+
+func test_when_uai_enabled_flushig_buffer_sends_input_immediatly():
+    _sender.key_down('a')
+    Input.flush_buffered_events()
+    assert_true(Input.is_key_pressed(KEY_A))
+
+func test_disabling_uai_sends_input_immediately():
+    Input.use_accumulated_input = false
+    _sender.key_down('a')
+    assert_true(Input.is_key_pressed(KEY_A))
+    # re-enable so we don't ruin other tests
+    Input.use_accumulated_input = true
+
+func test_when_uai_enabled_flushing_buffer_just_pressed_is_processed_immediately():
+    _sender.action_down('jump')
+    Input.flush_buffered_events()
+    assert_true(Input.is_action_just_pressed('jump'))
+```
+
 
 # Functions
 __<a name="new">new(receiver=null)</a>__<br/>
@@ -241,6 +311,11 @@ For example `sender.action_down('jump').hold_for("10f")` will cause two `InputEv
 __<a name="mouse_set_position">mouse_set_position(position, global_position=null)</a>__<br/>
 Sets the mouse's position.  This does not send an event.  This position will be used for the next call to `mouse_relative_motion`.
 
+__<a name="set_auto_flush_input">set_auto_flush_input(val)</a>__<br/>
+Enable/Disable auto flusing of input.  When enabled the `InputSender` will call `Input.flush_buffered_events` after each event is sent.  See the `use_accumulated_input` section for more information.
+
+__<a name="get_auto_flush_input">get_auto_flush_input()</a>__<br/>
+Get it.
 
 # Sending InputEvents
 __<a name="send_event">send_event(event)</a>__<br/>

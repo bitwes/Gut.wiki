@@ -80,7 +80,7 @@ These methods exist on the GUT instance, and not in `test.gd`.  They must all be
 [assert_string_ends_with](#assert_string_ends_with) |
 [assert_string_starts_with](#assert_string_starts_with) |
 [assert_true](#assert_true) |
-[assert_typeof](#assert_typeof) | [assert_not_typeof]($assert_not_typeof)|
+[assert_typeof](#assert_typeof) | [assert_not_typeof](#assert_not_typeof)|
 [fail_test](#fail_test) |
 [pass_test](#pass_test) |
 
