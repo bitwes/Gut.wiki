@@ -6,6 +6,8 @@ You can double Scripts, Inner Classes, and Packed Scenes.  Once you have a doubl
 
 You can also create a [Partial Double](https://github.com/bitwes/Gut/wiki/Partial-Doubles) which will act exactly like its source object but you can spy and stub any method.  It's like the inverse of a double.
 
+The doubled object that you get back will inherit from the object you specify. This means that the object will have all the variables and Inner Classes defined in the object. The variables will have the default values defined in the script. Inner Classes in the source script will retain all of their functionality. They are not doubled in any way. This is because the Inner Classes that end up in your double are actually from the script it inherits from. You can create doubles of specific Inner Classes but the Inner Classes in a doubled script are not altered in any way.
+
 __NOTE__ As of 7.0.0, in an attempt to help tests create less orphans, all Doubles and Partial Dobules are freed when a test finishes.  This means you do not have to free them manually and you should not use them in `before_all`.
 
 ### Requirements
@@ -154,9 +156,6 @@ Then:
 * You __cannot__ stub `get_position` since this class does not implement it.  This will result in a runtime error.
 * You can use `assert_method(doubled, 'get_value')`
 * You __should not__ use `assert_method(doubled, 'get_position')`.  _You can but it will always return 0._
-
-## Specifics About The Doubled Object
-The doubled object that you get back will inherit from the object you specify.  This means that the object will have all the variables and Inner Classes defined in the object.  The variables will have the default values defined in the script.  Inner Classes in the source script will retain all of their functionality.  They are not doubled in any way.  This is because the Inner Classes that end up in your double are actually from the script it inherits from.  You can create doubles of specific Inner Classes but the Inner Classes in a doubled script are not altered in any way.
 
 # Doubling Strategy
 Remember all that stuff I said earlier about not being able to double Godot Built-Ins?  Forget about it...or forget half of it, maybe 45% of it.

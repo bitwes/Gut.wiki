@@ -3,15 +3,18 @@ You can export test results in the JUnit XML format specified [here](https://llg
 # Setting the export file
 There are two settings, the file name and a flag to include an epoch timestamp in the filename.  The epoch timestamp will prevent runs from overwritting the last run's file.
 
-* Inspector
-    * Set `Junit Xml File` to the path.
-    * Check `Junit Xml Timestamp` if you want the timestamp to be included.
+* Gut Panel
+    * Set `Output Path` in the XML Output section in the Gut Panel
+    * Check `Include Timestamp` if you want the timestamp to be included.
 * Command Line
     * Set `-gjunit_xml_file` to the path.
     * Add option `-gjunit_xml_timestamp` to include the timestamp.
 * `.gutconfig.json` File
     * `"junit_xml_file":"user://resutls.xml"`
     * `"junit_xml_timestamp":false`
+* Inspector
+    * Set `Junit Xml File` to the path.
+    * Check `Junit Xml Timestamp` if you want the timestamp to be included.
 
 # Exporting results in post-run Hook
 Here is sample code to export results in a post-run hook script.  See [Hooks](Hooks) for more information about setting up a post-run script.
