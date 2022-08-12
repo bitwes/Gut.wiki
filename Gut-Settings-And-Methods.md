@@ -14,7 +14,7 @@ When using a GUT node in a scene, the following settings can be found in the Ins
 |Disable Strict Datatype Checks|All asserts check datatypes before making comparisions to avoid runtime errors.  Disabling this was added for backwards compatability.|
 |Test Prefix|The prefix used on all test functions.  This prefixed will be used by Gut to find tests inside your test scripts.|
 |File Prefix|The prefix used on all test files.  This is used in conjunction with the Directory settings to find tests.|
-|File Extension|This is the suffix it will use to find test files.|
+|File Suffix|This is the suffix it will use to find test files (must include the ".gd" extension).|
 |Inner Class Prefix|This is the prefix that Gut will use to find Inner Classes that are test scripts.|
 |Inner Class Name|Only run Inner Classes that have names that contain the specified string.|
 |Include Subdirectories|Include subdirectories when looking for tests.  This applies to the 6 "Directory" settings.|
