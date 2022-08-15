@@ -10,6 +10,8 @@
 
 The `stub` function allows you to set return values for methods for a doubled script or instance.  You can stub any doubled class to return values.  Stubs can be layered to address general and specific situations.
 
+You can also use `stub` to set default parameter values and change the parameter count for a method.
+
 # The fine print
 Because of how doubling works, you can only stub methods that are implemented in your script or any scripts that inherits from.  You can stub most built-in methods if you use the experimental FULL doubling strategy.  Check the bottom of the doubling page for more information.
 
@@ -120,7 +122,7 @@ func test_illustrate_stubbing_scenes():
 ```
 
 # Stubbing Method Paramter Defaults
-Godot only provides information about default values for built in methods so Gut doesn't know what any default values are for methods you have created.  Since it can't know, Gut defaults all paramters to `null`.  This can cause issues in specific cases (probably all invovling calling super).  You can use `.param_defaults` to specify default values to be used.
+Godot only provides information about default values for built in methods so Gut doesn't know what any default values are for methods you have created.  Since it can't know, Gut defaults all parameters to `null`.  This can cause issues in specific cases (probably all invovling calling super).  You can use `.param_defaults` to specify default values to be used.
 
 Here's an example where things go wrong
 ```
@@ -153,29 +155,28 @@ stub(dbl_foo, 'increment').param_defaults([1])
 ```
 
 # Stubbing Method Paramter Count
-<u>__Changing the number of paramters must be done before `double` is called__</u>
+<u>__Changing the number of parameters must be done before `double` is called__</u>
 
 Some built-in methods  have `vararg` parameters.  This makes the paramter list dynamic.  Godot does not provide this information.  This can cause errors due to a signature mismatch.  Your code might be calling a method using 10 parameter values but Gut only sees two.
 
-Let's take `Node.rpc_id` for example.  It has two normal paramters and then a vararg of strings as the last paramter.
+Let's take `Node.rpc_id` for example.  It has two normal parameters and then a vararg of strings as the last paramter.
 ```
 Variant rpc_id(peer_id: int, method: String, ...) vararg
 ```
-If this method gets called in a parital double with more than 2 paramters Godot will will throw _Invalid call to function 'rpc_id' in base 'Control ()'. Expected 2 arguments._
+If this method gets called in a parital double with more than 2 parameters Godot will will throw _Invalid call to function 'rpc_id' in base 'Control ()'. Expected 2 arguments._
 
-You can use `.param_count(x)` to tell Gut to give the method any number of extra paramters.  You cannot make the method have less parameters.  You must do this before you call `double`.
+You can use `.param_count(x)` to tell Gut to give the method any number of extra parameters.  You cannot make the method have less parameters.  You must do this before you call `double`.
 ``` gdscript
 func test_issue_246_rpc_id_varargs():
   # must happen before double is called
   stub(Node, 'rpc_id').to_do_nothing().param_count(5)
 
   var inst = double(Node).new()
-  add_child_autofree(inst)
   inst.rpc_id(1, 'foo', '3', '4', '5')
   assert_called(inst, 'rpc_id', [1, 'foo', '3', '4', '5'])
 ```
 
-You can also use `.param_defaults` to specify extra paramters if you supply more defaults than the method has parameters.
+You can also use `.param_defaults` to specify extra parameters if you supply more defaults than the method has parameters.
 
 ``` gdscript
 func test_issue_246_rpc_id_varargs_with_defaults():
@@ -183,11 +184,10 @@ func test_issue_246_rpc_id_varargs_with_defaults():
   stub(Node, 'rpc_id').to_do_nothing().param_defaults([null, null, 'a', 'b', 'c'])
 
   var inst = double(Node).new()
-  add_child_autofree(inst)
   inst.rpc_id(1, 'foo', 'z')
   assert_called(inst, 'rpc_id', [1, 'foo', 'z', 'b', 'c'])
 ```
-You cannot make a method have less paramters, only more.
+You cannot make a method have less parameters, only more.
 
 
 

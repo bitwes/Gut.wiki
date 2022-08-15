@@ -1,19 +1,18 @@
 The `double` method works similarly to `load`.  It will return a loaded class or scene that has empty implementations for all the methods defined in the script you pass it.  It will also include empty implementations for any methods in user-defined super classes.  It does not include implementations for any of the Godot Built-in super classes such as `Node2D` or `WindowDialog` (unless you have overloaded them in your script or in one of the user-defined super classes your script inherits from).  Actually, you can if you use the FULL Doubling strategy described at the bottom of this page.
 
-All methods in a doubled object will return `null`.  You can change this behavior using [Stubbing](https://github.com/bitwes/Gut/wiki/Stubbing).  You can change methods to return specific values or even to call the original logic.
+## Characteristics of a Double
+* You can double Scripts, Inner Classes, and Packed Scenes.  Once you have a double, you can then call `new` or `instance` on it to create instances of a doubled object.
+* The double inherits (`extends`) the base object.
+* Doubles retain all properties/variables and their default values from the base object.
+* `_init` is always called on the base object by Godot.  You cannot [stub](Stubbing) `_init` "to do nothing" (you can stub parameters).  In most cases this is not an issue since all the methods of a double do nothing.  If it causes an issue you can check a parameter and then take no action in the base object's `_init` based on the value.
+* If your `_init` method has required parameters you must [stub](Stubbing) default values before trying to `double` the object.
+* __All__ parameters in __all__ functions in the double are defaulted to `null`.  Even if they did not have a default value in the base object.  You can [stub](Stubbing) default parameter values for any method, including `_init`.
+* All methods in a doubled object will return `null`.  You can [stub](Stubbing) a return value for all calls to a function, or calls with specific parameter values.  You can also stub a method `to_call_super` causing it to retain its original functionality.
+* Inner Classes in the source script will retain all of their functionality. They are not doubled in any way. You can create doubles of specific Inner Classes but the Inner Classes in a doubled script are not altered.
+* You can create [Partial Doubles](Partial-Doubles) which will act exactly like its source object but you can [spy on](Spies) and stub any method.  It's like the inverse of a double.
+* All instances of Doubles and Partial Dobules are freed after a test finishes.  This means you do not have to free them manually and you should not use them in `before_all`.
+* You cannot double static methods.  See "Doubling Static Methods" below.
 
-You can double Scripts, Inner Classes, and Packed Scenes.  Once you have a double, you can then call `new` or `instance` on it to create instances of a doubled object.
-
-You can also create a [Partial Double](https://github.com/bitwes/Gut/wiki/Partial-Doubles) which will act exactly like its source object but you can spy and stub any method.  It's like the inverse of a double.
-
-The doubled object that you get back will inherit from the object you specify. This means that the object will have all the variables and Inner Classes defined in the object. The variables will have the default values defined in the script. Inner Classes in the source script will retain all of their functionality. They are not doubled in any way. This is because the Inner Classes that end up in your double are actually from the script it inherits from. You can create doubles of specific Inner Classes but the Inner Classes in a doubled script are not altered in any way.
-
-__NOTE__ As of 7.0.0, in an attempt to help tests create less orphans, all Doubles and Partial Dobules are freed when a test finishes.  This means you do not have to free them manually and you should not use them in `before_all`.
-
-### Requirements
-Anything you `double` __must__ have an `_init` method that either takes 0 parameters or has defaults for all parameters.  Under the covers Gut will create an instance of the object you pass and then use Godot methods to get all the information about the object that Gut needs to create the double.
-
-The `_init` method will always be called on the double when it is instantiated.  `_init` will retain its original functionality.  Godot will always call the `_init` method in the super's class.  Any methods of the double that are called by `_init` will not perform  any actions, but any code in _init will be run.
 
 ### Doubling a Script
 To double a script just give it a path or an already loaded script.
@@ -31,6 +30,7 @@ var doubled_script = DoubledMyScript.new()
 # or
 var doubled_script = double(MyScript).new()
 ```
+
 ### Doubling an Inner Class
 When doubling an Inner Class you have to specify the path/script-object where the Inner Class is and then pass a `/` delimited list of Inner Classes that represents the hierarchy of the Inner Classes.
 
@@ -97,13 +97,13 @@ These ignored methods are cleared after each test is ran to avoid any unexpected
 There's more info and examples on this method on the [[Methods|Asserts-and-Methods]] page.
 
 ### Methods with varargs and NativeScript parameter mismatches
-Some methods provided by Godot can contain and endless list of paramters (varargs).  Trying to call one of these methods on a double can result in runtime errors due to a paramter mismatch.  See the sections in [Stubbing](Stubbing) that address paramters.
+Some methods provided by Godot can contain and endless list of parameters (varargs).  Trying to call one of these methods on a double can result in runtime errors due to a paramter mismatch.  See the sections in [Stubbing](Stubbing) that address parameters.
 
 Sometimes NativeScript parameters aren't found in doubles (maybe always).  This helps there too.
 
 For even more reading see issues #252 and #246.
 
-### Doubled method default paramters
+### Doubled method default parameters
 GUT stubs all parameters in doubled user methods to be `null`.  This is because Godot only provides defaults for built-in methods.  When using partial-doubles or stubbing a method `to_call_super` `null` can get passed around when you wouldn't expect it causing errors such as `Invalid operands 'int' and 'Nil'`.  See the "Stubbing Method Paramter Defaults" in [Stubbing](Stubbing) for a way to stub method default values.
 
 ### Doubling Built-Ins
@@ -120,9 +120,9 @@ var partial_doubled_raycast = partial_double(Raycast2D).new()
 # What Do I Do With My Double?
 Doubles are useful when you want to test an object that requires another object but you don't want to be deal with the overhead of other object's implementation.
 
-Sometimes an empty implementation isn't enough.  Sometimes you need specific values or things to be returned from one of your doubled methods.  For this we have [Stubbing](https://github.com/bitwes/Gut/wiki/Stubbing).  Stubbing allows you to specify return values in various different scenarios such as "returning a 9 whenever a method is called" or "returning 57 when a method is called with the parameters 'a' and 24".
+Sometimes an empty implementation isn't enough.  Sometimes you need specific values or things to be returned from one of your doubled methods.  For this we have [Stubbing](Stubbing).  Stubbing allows you to specify return values in various different scenarios such as "returning a 9 whenever a method is called" or "returning 57 when a method is called with the parameters 'a' and 24".
 
-You can also [Spy](https://github.com/bitwes/Gut/wiki/Spies) on your double.  Once you have a double there are special `asserts` that can be used with it to verify that a method in the doubled object was called.  You can `assert` very specific calls too, such as with a specific list of parameters, or make sure it was called a certain number of times.
+You can also [spy on](Spies) your double.  Once you have a double there are special `asserts` that can be used with it to verify that a method in the doubled object was called.  You can `assert` very specific calls too, such as with a specific list of parameters, or make sure it was called a certain number of times.
 
 # The Fine Details
 
@@ -160,7 +160,7 @@ Then:
 # Doubling Strategy
 Remember all that stuff I said earlier about not being able to double Godot Built-Ins?  Forget about it...or forget half of it, maybe 45% of it.
 
-You can spy and stub most of the Built-Ins in Godot if you enable the `FULL` Doubling Strategy. I've enabled this feature in my own game and it didn't crash (I currently have 75 test scripts and 3633 asserts).  As reassuring as that was I'm still not sure that it won't blow up for someone so it is off by default.
+You can [spy on](Spies) and stub most of the Built-Ins in Godot if you enable the `FULL` Doubling Strategy. I've enabled this feature in my own game and it didn't crash (I currently have 75 test scripts and 3633 asserts).  As reassuring as that was I'm still not sure that it won't blow up for someone so it is off by default.
 
 The following methods cannot be spied on due to implementation details with either Gut or GDScript.  There might be more.
 
@@ -187,16 +187,19 @@ Valid values are `partial`(default) or `full`
 ```
 "double_strategy":"full"
 ```
+
 ### Command Line
 Use the `-gdouble_strategy` option with the values `partial` or `full`
 ```
 -gdouble_strategy=full
 ```
+
 ### Script Level
 ```
 set_double_strategy(DOUBLE_STRATEGY.FULL)
 set_double_strategy(DOUBLE_STRATEGY.PARTIAL)
 ```
+
 ### When Calling `double`
 Just add another parameter to your call to `double` using the `DOUBLE_STRATEGY` enum.
 ```
@@ -206,5 +209,5 @@ double('res://my_scene.tscn', DOUBLE_STRATEGY.PARTIAL)
 ```
 
 # Where to next?
-* [Stubbing](https://github.com/bitwes/Gut/wiki/Stubbing)
-* [Spies](https://github.com/bitwes/Gut/wiki/Spies)
+* [Stubbing](Stubbing)
+* [Spies](Spies)

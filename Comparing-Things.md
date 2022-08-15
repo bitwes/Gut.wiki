@@ -25,8 +25,8 @@ A deep compare will recursively compare all values in the dictionary/array and a
     * Up to 30 differences in index values are listed including any missing indexes.
     * Dictionaries anywhere in the array are compared-by-ref.
     * Sub-arrays are summarized, the number of indexes that do not match are listed, but each different value is not.
-* `assert_called` and `assert_not_called` perform deep compares on any paramters specified.
-* `assert_signal_emitted_with_parameters` performs a deep compare on the paramters specified.
+* `assert_called` and `assert_not_called` perform deep compares on any parameters specified.
+* `assert_signal_emitted_with_parameters` performs a deep compare on the parameters specified.
 * `assert_has` and `assert_does_not_have` use Godot's default behavior.
 
 ### Shallow
@@ -44,8 +44,8 @@ A deep compare of arrays will compare all indexes and the values in all sub-arra
 
 ### Asserts and Dictionaries
 * The `assert_eq` and `assert_ne` uses Godot's default behavior and compares them by reference.
-* `assert_called` and `assert_not_called` perform deep compares on any paramters specified.
-* `assert_signal_emitted_with_parameters` performs a deep compare on the paramters specified.
+* `assert_called` and `assert_not_called` perform deep compares on any parameters specified.
+* `assert_signal_emitted_with_parameters` performs a deep compare on the parameters specified.
 * `assert_has` and `assert_does_not_have` use Godot's default behavior.
 
 ### Shallow
